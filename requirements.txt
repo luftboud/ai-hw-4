@@ -1,0 +1,12 @@
+# Python 3.10–3.12, Linux or WSL2 (vLLM does not run natively on Windows), CUDA GPU with bf16 (RTX 4090).
+# vLLM installs a compatible torch version itself, so torch is not listed separately.
+vllm>=0.8.5
+transformers>=4.50
+huggingface_hub>=0.30
+pandas>=2.0
+numpy
+scikit-learn
+matplotlib
+python-dotenv
+kaggle
+ipykernel
