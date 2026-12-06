@@ -11,8 +11,13 @@ A comma is always treated as the decimal separator (Ukrainian notation, as in tr
 """
 from __future__ import annotations
 
+import json
 import math
 import re
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 
@@ -179,3 +184,127 @@ def extract_answer(text: str | None, fallback_last_number: bool = True) -> str |
             if value is not None:
                 return value
     return None
+
+
+# ---------------------------------------------------------------- code execution (Program-of-Thought)
+#
+# The model writes a Python function solution(); we run it in a separate process and turn the returned
+# value into a canonical answer. The model chooses the answer type: Fraction -> a/b, Decimal/float -> decimal,
+# int -> integer. The sandbox only provides math/fractions/decimal and a school-style rounding helper.
+
+_CODE_BLOCK = re.compile(r"```(?:python|py)?[ \t]*\n(.*?)```", re.DOTALL | re.IGNORECASE)
+_BLOCKED = re.compile(
+    r"\b(?:import\s+(?:os|sys|subprocess|shutil|socket|pathlib|requests|urllib)|from\s+(?:os|sys|subprocess|shutil|socket|pathlib)\b"
+    r"|__import__|open\s*\(|eval\s*\(|exec\s*\(|input\s*\()"
+)
+
+_SANDBOX = r'''
+import contextlib, decimal, fractions, io, json, math, sys
+from decimal import Decimal, ROUND_HALF_UP
+from fractions import Fraction
+
+try:  # memory and CPU limits (Linux/WSL); set here rather than via preexec_fn, which is unsafe with threads
+    import resource
+    resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
+    resource.setrlimit(resource.RLIMIT_CPU, (10, 10))
+except Exception:
+    pass
+
+decimal.getcontext().rounding = ROUND_HALF_UP  # school rounding for round(Decimal) and quantize
+
+
+def round_half_up(x, ndigits=0):
+    """School rounding: ndigits digits after the point (negative: to tens, hundreds, ...)."""
+    if isinstance(x, Fraction):
+        d = Decimal(x.numerator) / Decimal(x.denominator)
+    else:
+        d = x if isinstance(x, Decimal) else Decimal(str(x))
+    r = d.quantize(Decimal(1).scaleb(-ndigits), rounding=ROUND_HALF_UP)
+    return int(r) if ndigits <= 0 else r
+
+
+code = sys.stdin.read()
+ns = {"__name__": "__main__", "math": math, "fractions": fractions, "decimal": decimal,
+      "Fraction": Fraction, "Decimal": Decimal, "ROUND_HALF_UP": ROUND_HALF_UP, "round_half_up": round_half_up}
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf):
+    exec(compile(code, "<model>", "exec"), ns)
+    fn = ns.get("solution")
+    res = fn() if callable(fn) else None
+if res is None:  # no solution(): fall back to the last printed line
+    lines = [l.strip() for l in buf.getvalue().splitlines() if l.strip()]
+    res = lines[-1] if lines else None
+
+if res is None or isinstance(res, bool):
+    out = ("N", "")
+elif isinstance(res, int):
+    out = ("I", str(res))
+elif isinstance(res, Fraction):
+    out = ("F", f"{res.numerator}/{res.denominator}")
+elif isinstance(res, Decimal):
+    out = ("D", str(res))
+elif isinstance(res, float):
+    out = ("R", repr(res))
+else:
+    out = ("S", str(res))
+print(json.dumps({"tag": out[0], "value": out[1]}))
+'''
+
+
+def extract_code(text: str | None) -> str | None:
+    """Returns the last ```python``` block, or the text from `def solution` onwards."""
+    if not text:
+        return None
+    blocks = _CODE_BLOCK.findall(text)
+    if blocks:
+        return blocks[-1].strip()
+    start = text.find("def solution")
+    return text[start:].strip() if start >= 0 else None
+
+
+def _to_canonical(tag: str, value: str) -> str | None:
+    if tag in ("I", "F", "S"):
+        return normalize_answer(value)
+    if tag == "D":
+        return format_decimal(Decimal(value))
+    if tag == "R":  # float: drop binary noise such as 0.30000000000000004
+        f = float(value)
+        return format_decimal(Decimal(repr(round(f, 9)))) if math.isfinite(f) else None
+    return None
+
+
+def execute_code(code: str | None, timeout: float = 5.0) -> tuple[str | None, str | None]:
+    """Runs model code in a separate process. Returns (canonical answer, error message)."""
+    if not code:
+        return None, "no code"
+    if _BLOCKED.search(code):
+        return None, "blocked"
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            proc = subprocess.run(
+                [sys.executable, "-I", "-c", _SANDBOX],
+                input=code,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+                cwd=tmp,
+            )
+        except subprocess.TimeoutExpired:
+            return None, "timeout"
+    if proc.returncode != 0:
+        last = proc.stderr.strip().splitlines()[-1:] or ["unknown error"]
+        return None, last[0][:200]
+    try:
+        result = json.loads(proc.stdout.strip().splitlines()[-1])
+        answer = _to_canonical(result["tag"], result["value"])
+    except (ValueError, KeyError, IndexError, InvalidOperation):
+        return None, "bad output"
+    return answer, None if answer is not None else f"not a number: {result['value'][:50]!r}"
+
+
+def execute_many(codes: list[str | None], timeout: float = 5.0, workers: int = 16) -> list[tuple[str | None, str | None]]:
+    """Runs many snippets in parallel; identical snippets are executed once."""
+    unique = list(dict.fromkeys(c for c in codes if c))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = dict(zip(unique, pool.map(lambda c: execute_code(c, timeout), unique)))
+    return [results[c] if c else (None, "no code") for c in codes]

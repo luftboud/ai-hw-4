@@ -1,4 +1,4 @@
-"""Metrics: accuracy, per-skill accuracy, a log of all experiments."""
+"""Metrics, the experiment log and error analysis."""
 from __future__ import annotations
 
 from datetime import datetime
@@ -8,8 +8,11 @@ import pandas as pd
 
 from .config import RESULTS_DIR
 from .answers import normalize_answer, value_of
+from .data import parse_typical_errors
 
 METRICS_PATH = RESULTS_DIR / "metrics.csv"
+PROMPTING_DIR = RESULTS_DIR / "prompting"
+ERROR_CATEGORIES = ["correct", "format", "typical_error", "exec_error", "truncated", "no_answer", "other"]
 
 
 def add_correctness(results: pd.DataFrame) -> pd.DataFrame:
@@ -52,9 +55,81 @@ def log_metrics(row: dict, path: Path = METRICS_PATH) -> None:
     """Appends a row to results/metrics.csv: one row = one run."""
     path.parent.mkdir(parents=True, exist_ok=True)
     row = {"timestamp": datetime.now().isoformat(timespec="seconds"), **row}
-    df = pd.DataFrame([row])
-    df.to_csv(path, mode="a", header=not path.exists(), index=False)
+    # Runs log different fields (e.g. exec_fail_rate only for PoT), so the file is rewritten with the union of columns.
+    df = pd.concat([load_metrics(path), pd.DataFrame([row])], ignore_index=True)
+    df.to_csv(path, index=False)
 
 
 def load_metrics(path: Path = METRICS_PATH) -> pd.DataFrame:
     return pd.read_csv(path) if path.exists() else pd.DataFrame()
+
+
+def latest_metrics(split: str = "val") -> pd.DataFrame:
+    """The last logged row for every (model, run) on the given split."""
+    m = load_metrics()
+    if m.empty:
+        return m
+    return m[m["split"] == split].drop_duplicates(["model", "run"], keep="last").reset_index(drop=True)
+
+
+# ---------------------------------------------------------------- error analysis
+
+def load_runs(split: str = "val", directory: Path = PROMPTING_DIR) -> dict[str, pd.DataFrame]:
+    """Reads saved runs as {"<model>/<run>": DataFrame}. File names: <model>_<run>_<split>.csv."""
+    runs = {}
+    for path in sorted(directory.glob(f"*_{split}.csv")):
+        model, run = path.stem[: -len(split) - 1].split("_", 1)
+        runs[f"{model}/{run}"] = pd.read_csv(path, dtype={"id": str, "pred": str, "gold": str, "skill": str})
+    return runs
+
+
+def typical_error_map(df: pd.DataFrame) -> dict[str, set[str]]:
+    """id -> set of canonical typical wrong answers."""
+    if "typical_errors" not in df.columns:
+        return {}
+    return {
+        i: {a for a in map(normalize_answer, parse_typical_errors(v)) if a is not None}
+        for i, v in zip(df["id"], df["typical_errors"])
+    }
+
+
+def categorize_errors(results: pd.DataFrame, typical: dict[str, set[str]] | None = None) -> pd.Series:
+    """One category per problem, checked in the order of ERROR_CATEGORIES."""
+    typical = typical or {}
+
+    def category(row) -> str:
+        if row["correct"]:
+            return "correct"
+        truncated = row.get("finish_reason") == "length"
+        if pd.isna(row["pred"]):
+            if isinstance(row.get("exec_error"), str):
+                return "exec_error"
+            return "truncated" if truncated else "no_answer"
+        if row["value_match"]:
+            return "format"
+        if row["pred"] in typical.get(row["id"], set()):
+            return "typical_error"
+        return "truncated" if truncated else "other"
+
+    return results.apply(category, axis=1)
+
+
+def runs_table(runs: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Accuracy and related rates for every run, best first."""
+    rows = [{"model": k.split("/")[0], "run": k.split("/")[1], **summarize(r)} for k, r in runs.items()]
+    return pd.DataFrame(rows).sort_values("accuracy", ascending=False).reset_index(drop=True)
+
+
+def skill_matrix(runs: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Skill x run accuracy, the weakest skills (by mean accuracy) first."""
+    m = pd.concat({k: r.groupby("skill")["correct"].mean() for k, r in runs.items()}, axis=1)
+    return m.loc[m.mean(axis=1).sort_values().index]
+
+
+def error_breakdown(runs: dict[str, pd.DataFrame], typical: dict[str, set[str]]) -> pd.DataFrame:
+    """Share of each error category for every run (rows: runs, columns: categories)."""
+    table = pd.concat(
+        {k: categorize_errors(r, typical).value_counts(normalize=True) for k, r in runs.items()}, axis=1
+    ).T.fillna(0.0)
+    return table[[c for c in ERROR_CATEGORIES if c in table.columns]]
+
