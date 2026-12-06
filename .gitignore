@@ -1,0 +1,15 @@
+# secrets
+.env
+
+# competition data is not published
+data/
+
+# IDE / OS files
+.idea/
+.vscode/
+.DS_Store
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
