@@ -86,68 +86,114 @@ def _assistant(content: str) -> dict:
     return {"role": "assistant", "content": content}
 
 
-def build_zero_shot(problem: str) -> list[dict]:
+def _problem(row: dict) -> str:
+    return str(row["problem"]).strip()
+
+
+def build_zero_shot(row: dict) -> list[dict]:
     """Answer only, no reasoning."""
-    return [_user(f"{ZERO_SHOT_INSTRUCTIONS}\n\nЗадача: {problem.strip()}")]
+    return [_user(f"{ZERO_SHOT_INSTRUCTIONS}\n\nЗадача: {_problem(row)}")]
 
 
-def build_cot(problem: str) -> list[dict]:
+def build_cot(row: dict) -> list[dict]:
     """Baseline zero-shot chain-of-thought (as in the organizers' reference run)."""
-    return [_user(f"{COT_INSTRUCTIONS}\n\nЗадача: {problem.strip()}")]
+    return [_user(f"{COT_INSTRUCTIONS}\n\nЗадача: {_problem(row)}")]
 
 
 class FewShotSelector:
     """Picks the k train problems most similar to the given one (TF-IDF over character n-grams).
 
-    Works without a skill column, so the same selection is used for val and test.
+    same_skill=True restricts the choice to problems of the same skill (test.csv has the skill column too).
     The pool must not contain validation problems.
     """
 
-    def __init__(self, pool: pd.DataFrame, k: int = 4):
+    def __init__(self, pool: pd.DataFrame, k: int = 4, same_skill: bool = False):
         from sklearn.feature_extraction.text import TfidfVectorizer
 
         self.pool = pool.reset_index(drop=True)
         self.k = k
+        self.same_skill = same_skill and "skill" in self.pool.columns
         self.vectorizer = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True)
         self.matrix = self.vectorizer.fit_transform(self.pool["problem"])
 
-    def select(self, problem: str) -> list[dict]:
-        sims = (self.matrix @ self.vectorizer.transform([problem]).T).toarray().ravel()
+    def select(self, row: dict) -> list[dict]:
+        sims = (self.matrix @ self.vectorizer.transform([_problem(row)]).T).toarray().ravel()
+        if self.same_skill and row.get("skill") in set(self.pool["skill"]):
+            sims[(self.pool["skill"] != row["skill"]).to_numpy()] = -1.0
         top = sims.argsort()[::-1][: self.k][::-1]  # the most similar example goes last, next to the question
         return self.pool.iloc[top].to_dict("records")
 
 
-def build_few_shot_cot(problem: str, selector: FewShotSelector) -> list[dict]:
+class SkillContext:
+    """Per-skill information taken from train only: the topic title and the answer types seen for the skill.
+
+    The answer types give a format hint ("the answer is a decimal") for skills where train shows a single type.
+    """
+
+    HINTS = {
+        frozenset({"int"}): "Відповідь у задачах цієї теми — ціле число.",
+        frozenset({"decimal"}): "Відповідь у задачах цієї теми — десятковий дріб: поверни Decimal.",
+        frozenset({"decimal", "int"}): "Відповідь у задачах цієї теми — десятковий дріб або ціле число: рахуй з Decimal.",
+        frozenset({"fraction"}): "Відповідь у задачах цієї теми — звичайний дріб: поверни Fraction.",
+        frozenset({"fraction", "int"}): "Відповідь у задачах цієї теми — звичайний дріб або ціле число: рахуй з Fraction.",
+    }
+
+    def __init__(self, train: pd.DataFrame):
+        from .answers import answer_kind
+
+        self.titles = dict(zip(train["skill"], train.get("skill_title", train["skill"])))
+        kinds = train.assign(kind=train["answer"].map(answer_kind)).groupby("skill")["kind"].agg(lambda k: frozenset(k.dropna()))
+        self.kinds = kinds.to_dict()
+
+    def topic(self, row: dict) -> str:
+        title = row.get("skill_title") or self.titles.get(row.get("skill"))
+        return f"Тема: {title}.\n" if title else ""
+
+    def format_hint(self, row: dict) -> str:
+        hint = self.HINTS.get(self.kinds.get(row.get("skill"), frozenset()))
+        return f"{hint}\n" if hint else ""
+
+
+def _demo_from_train(ex: dict) -> str:
+    """train.csv has no written solutions: hint is a list of guiding hints and steps a list of intermediate results.
+    The demonstration is built from both, followed by the canonical answer."""
+    lines = [str(h).strip() for h in parse_json_list(ex.get("hint")) if str(h).strip()]
+    steps = [str(x).strip() for x in parse_json_list(ex.get("steps")) if str(x).strip()]
+    if steps:
+        lines.append("Проміжні результати: " + "; ".join(steps) + ".")
+    answer = normalize_answer(ex["answer"]) or ex["answer"]
+    return "\n".join(lines + [f"Відповідь: {answer}"])
+
+
+def build_few_shot_cot(row: dict, selector: FewShotSelector, context: SkillContext | None = None) -> list[dict]:
     """CoT with k similar solved train problems as previous chat turns.
 
-    train.csv has no written solutions: hint is a list of guiding hints and steps a list of intermediate results.
-    The demonstration is built from both, followed by the canonical answer.
+    With a SkillContext the topic of the problem is added to the instructions (use with a same_skill selector).
     """
+    topic = context.topic(row) if context else ""
     messages = []
-    for i, ex in enumerate(selector.select(problem)):
-        prefix = f"{COT_INSTRUCTIONS}\n\n" if i == 0 else ""
-        lines = [str(h).strip() for h in parse_json_list(ex.get("hint")) if str(h).strip()]
-        steps = [str(x).strip() for x in parse_json_list(ex.get("steps")) if str(x).strip()]
-        if steps:
-            lines.append("Проміжні результати: " + "; ".join(steps) + ".")
-        solution = "\n".join(lines)
-        answer = normalize_answer(ex["answer"]) or ex["answer"]
-        messages.append(_user(f"{prefix}Задача: {str(ex['problem']).strip()}"))
-        messages.append(_assistant(f"{solution}\nВідповідь: {answer}".strip()))
+    for i, ex in enumerate(selector.select(row)):
+        prefix = f"{COT_INSTRUCTIONS}\n{topic}\n" if i == 0 else ""
+        messages.append(_user(f"{prefix}Задача: {_problem(ex)}"))
+        messages.append(_assistant(_demo_from_train(ex)))
     if not messages:
-        return build_cot(problem)
-    messages.append(_user(f"Задача: {problem.strip()}"))
+        return build_cot(row)
+    messages.append(_user(f"Задача: {_problem(row)}"))
     return messages
 
 
-def build_pot(problem: str) -> list[dict]:
-    """Program-of-Thought / tool use: the model writes solution(), we execute it."""
+def build_pot(row: dict, context: SkillContext | None = None) -> list[dict]:
+    """Program-of-Thought / tool use: the model writes solution(), we execute it.
+
+    With a SkillContext the last turn also names the topic and the expected answer type.
+    """
     messages = []
     for i, (ex_problem, ex_solution) in enumerate(POT_EXAMPLES):
         prefix = f"{POT_INSTRUCTIONS}\n\n" if i == 0 else ""
         messages.append(_user(f"{prefix}Задача: {ex_problem}"))
         messages.append(_assistant(ex_solution))
-    messages.append(_user(f"Задача: {problem.strip()}"))
+    extra = f"{context.topic(row)}{context.format_hint(row)}" if context else ""
+    messages.append(_user(f"{extra}Задача: {_problem(row)}"))
     return messages
 
 
@@ -158,6 +204,9 @@ class Strategy:
     max_tokens: int
 
 
+# Skill-aware variants use the same builders with extra arguments (see 02_prompting):
+#   few_shot_cot + FewShotSelector(same_skill=True) + context=SkillContext(train_part)  -> run name "skill_few_shot_cot"
+#   pot + context=SkillContext(train_part)                                             -> run name "skill_pot"
 STRATEGIES: dict[str, Strategy] = {
     "zero_shot": Strategy(build_zero_shot, "text", 64),
     "cot": Strategy(build_cot, "text", 1024),
@@ -166,10 +215,11 @@ STRATEGIES: dict[str, Strategy] = {
 }
 
 
-def build_messages(strategy: str, problem: str, **kwargs) -> list[dict]:
+def build_messages(strategy: str, row: dict, **kwargs) -> list[dict]:
+    """Chat messages for one problem; row is a dict with problem and, if present, skill and skill_title."""
     if strategy not in STRATEGIES:
         raise KeyError(f"Unknown strategy {strategy!r}. Available: {list(STRATEGIES)}")
-    return STRATEGIES[strategy].build(problem, **kwargs)
+    return STRATEGIES[strategy].build(row, **kwargs)
 
 
 # ---------------------------------------------------------------- vLLM
@@ -360,7 +410,7 @@ def run_prompting(
     if temperature is None:
         temperature = 0.0 if n_samples == 1 else 0.7
     run_name = run_name or default_run_name(strategy, n_samples, extra_samples)
-    conversations = [build_messages(strategy, p, **prompt_kwargs) for p in df["problem"]]
+    conversations = [build_messages(strategy, row, **prompt_kwargs) for row in df.to_dict("records")]
 
     start = time.time()
     gens = generate(llm, conversations, temperature=temperature, max_tokens=max_tokens, n=n_samples)
