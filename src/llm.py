@@ -17,6 +17,7 @@ import pandas as pd
 
 from .answers import execute_many, extract_answer, extract_code, normalize_answer
 from .config import RESULTS_DIR, SEED
+from .data import parse_json_list
 from .evaluate import add_correctness, log_metrics, summarize
 
 # ---------------------------------------------------------------- prompts
@@ -117,11 +118,19 @@ class FewShotSelector:
 
 
 def build_few_shot_cot(problem: str, selector: FewShotSelector) -> list[dict]:
-    """CoT with k similar solved train problems as previous chat turns (steps as the solution, canonical answer)."""
+    """CoT with k similar solved train problems as previous chat turns.
+
+    train.csv has no written solutions: hint is a list of guiding hints and steps a list of intermediate results.
+    The demonstration is built from both, followed by the canonical answer.
+    """
     messages = []
     for i, ex in enumerate(selector.select(problem)):
         prefix = f"{COT_INSTRUCTIONS}\n\n" if i == 0 else ""
-        solution = str(ex.get("steps") or ex.get("hint") or "").strip()  # worked steps if present, else the hint
+        lines = [str(h).strip() for h in parse_json_list(ex.get("hint")) if str(h).strip()]
+        steps = [str(x).strip() for x in parse_json_list(ex.get("steps")) if str(x).strip()]
+        if steps:
+            lines.append("Проміжні результати: " + "; ".join(steps) + ".")
+        solution = "\n".join(lines)
         answer = normalize_answer(ex["answer"]) or ex["answer"]
         messages.append(_user(f"{prefix}Задача: {str(ex['problem']).strip()}"))
         messages.append(_assistant(f"{solution}\nВідповідь: {answer}".strip()))

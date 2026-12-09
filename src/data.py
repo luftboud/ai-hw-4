@@ -95,26 +95,31 @@ def load_sample_submission() -> pd.DataFrame:
     return pd.read_csv(DATA_DIR / "sample_submission.csv", dtype=str, keep_default_na=False)
 
 
-def parse_typical_errors(value: str) -> list[str]:
-    """Parses the typical_errors column into a list of strings.
+def parse_json_list(value) -> list:
+    """Parses a JSON (or Python-literal) list stored in a CSV cell; returns [] for empty or invalid cells.
 
-    Supports a JSON/Python list or a string separated by ; | or newlines.
-    A comma is not used as a separator because it is the decimal separator in train.
+    In train.csv the columns steps, hint and typical_errors are such lists.
     """
-    if value is None:
+    s = str(value).strip() if value is not None else ""
+    if not s.startswith("["):
         return []
-    s = str(value).strip()
-    if not s:
-        return []
-    if s[0] in "[(":
-        for loader in (json.loads, ast.literal_eval):
-            try:
-                parsed = loader(s)
-                return [str(x).strip() for x in parsed if str(x).strip()]
-            except (ValueError, SyntaxError, TypeError):
-                continue
-    parts = re.split(r"[;|\n]", s)
-    return [p.strip() for p in parts if p.strip()]
+    for loader in (json.loads, ast.literal_eval):
+        try:
+            parsed = loader(s)
+            return list(parsed) if isinstance(parsed, (list, tuple)) else []
+        except (ValueError, SyntaxError, TypeError):
+            continue
+    return []
+
+
+def parse_typical_errors(value) -> list[str]:
+    """Wrong answers from typical_errors: a list of {"id", "value", "explanation"} objects -> the "value" fields."""
+    out = []
+    for item in parse_json_list(value):
+        v = item.get("value") if isinstance(item, dict) else item
+        if v is not None and str(v).strip():
+            out.append(str(v).strip())
+    return out
 
 
 def make_val_split(
