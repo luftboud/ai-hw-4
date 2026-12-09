@@ -23,7 +23,8 @@ DEFAULT_ANSWER = "0"
 # If a column is not found on the first run, add its actual name here.
 COLUMN_CANDIDATES: dict[str, tuple[str, ...]] = {
     "id": ("id",),
-    "problem": ("problem", "question", "task", "text", "condition"),
+    "problem": ("problem", "statement", "question", "task", "text", "condition"),
+    "steps": ("steps", "solution"),
     "answer": ("answer", "target", "label"),
     "hint": ("hint", "hints"),
     "typical_errors": ("typical_errors", "typical_wrong_answers", "wrong_answers", "distractors"),
@@ -39,10 +40,12 @@ def download_data(force: bool = False) -> Path:
     if not (has_legacy or os.getenv("KAGGLE_API_TOKEN")):
         raise EnvironmentError("Add KAGGLE_USERNAME and KAGGLE_KEY (or KAGGLE_API_TOKEN) to .env.")
 
-    from kaggle.api.kaggle_api_extended import KaggleApi
+    # Import the package itself: in kaggle>=2.x importing kaggle.api.kaggle_api_extended first
+    # causes a circular import. The package creates the client on import.
+    import kaggle
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    api = KaggleApi()
+    api = kaggle.api
     api.authenticate()
     api.competition_download_files(COMPETITION, path=str(DATA_DIR), quiet=True)
     for archive in DATA_DIR.glob("*.zip"):

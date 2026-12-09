@@ -117,11 +117,11 @@ class FewShotSelector:
 
 
 def build_few_shot_cot(problem: str, selector: FewShotSelector) -> list[dict]:
-    """CoT with k similar solved train problems as previous chat turns (hint = solution, canonical answer)."""
+    """CoT with k similar solved train problems as previous chat turns (steps as the solution, canonical answer)."""
     messages = []
     for i, ex in enumerate(selector.select(problem)):
         prefix = f"{COT_INSTRUCTIONS}\n\n" if i == 0 else ""
-        solution = str(ex.get("hint", "")).strip()
+        solution = str(ex.get("steps") or ex.get("hint") or "").strip()  # worked steps if present, else the hint
         answer = normalize_answer(ex["answer"]) or ex["answer"]
         messages.append(_user(f"{prefix}Задача: {str(ex['problem']).strip()}"))
         messages.append(_assistant(f"{solution}\nВідповідь: {answer}".strip()))
