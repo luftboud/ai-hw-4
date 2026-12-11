@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import json
 import math
-import os
 import random
 import re
 from dataclasses import dataclass, field
@@ -25,9 +24,6 @@ from .llm import STRATEGIES, answers_from_texts, build_messages, generate, hf_lo
 
 # FP8 weights (~9 GB): the bf16 Qwen3-8B (~16 GB) does not fit on a 16 GB GPU next to the KV cache.
 TEACHER_MODEL = "Qwen/Qwen3-8B-FP8"
-# Less fragmentation of GPU memory during training (must be set before CUDA is initialized).
-os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
-
 SFT_DIR = DATA_DIR / "sft"
 MODELS_DIR = ROOT / "models"
 
