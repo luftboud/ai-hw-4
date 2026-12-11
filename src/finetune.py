@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import random
 import re
 from dataclasses import dataclass, field
@@ -22,7 +23,11 @@ from .config import DATA_DIR, ROOT, SEED
 from .data import parse_json_list
 from .llm import STRATEGIES, answers_from_texts, build_messages, generate, hf_login, release_gpu
 
-TEACHER_MODEL = "Qwen/Qwen3-8B"
+# FP8 weights (~9 GB): the bf16 Qwen3-8B (~16 GB) does not fit on a 16 GB GPU next to the KV cache.
+TEACHER_MODEL = "Qwen/Qwen3-8B-FP8"
+# Less fragmentation of GPU memory during training (must be set before CUDA is initialized).
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+
 SFT_DIR = DATA_DIR / "sft"
 MODELS_DIR = ROOT / "models"
 
@@ -431,8 +436,8 @@ class TrainConfig:
     lora_r: int = 16
     lora_alpha: int = 32
     lora_dropout: float = 0.05
-    batch_size: int = 2           # Gemma's 262k vocabulary makes the logits large: keep the micro-batch small
-    grad_accum: int = 8
+    batch_size: int = 1           # 16 GB GPU and Gemma's 262k vocabulary (large logits): one sequence per step
+    grad_accum: int = 16
     max_length: int = 2048
     warmup_ratio: float = 0.03
     seed: int = SEED
