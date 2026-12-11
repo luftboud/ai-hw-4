@@ -1,6 +1,8 @@
 """Metrics, the experiment log and error analysis."""
 from __future__ import annotations
 
+import json
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
@@ -132,4 +134,39 @@ def error_breakdown(runs: dict[str, pd.DataFrame], typical: dict[str, set[str]])
         {k: categorize_errors(r, typical).value_counts(normalize=True) for k, r in runs.items()}, axis=1
     ).T.fillna(0.0)
     return table[[c for c in ERROR_CATEGORIES if c in table.columns]]
+
+
+# ---------------------------------------------------------------- voting
+
+def majority_vote(answers: list) -> tuple[str | None, float]:
+    """Most frequent non-empty answer and its share among all samples. Ties go to the earliest sample."""
+    valid = [a for a in answers if a is not None and a == a]  # a == a filters NaN
+    if not valid:
+        return None, 0.0
+    answer, count = Counter(valid).most_common(1)[0]
+    return answer, count / len(answers)
+
+
+def vote_runs(runs: list[pd.DataFrame]) -> pd.DataFrame:
+    """Majority vote over the saved samples of several runs (any models), without saving or logging.
+
+    Used to try combinations on val for free; returns id, pred, agreement, gold, correct, value_match.
+    """
+    base = runs[0][["id", "gold"] + (["skill"] if "skill" in runs[0].columns else [])].copy()
+    by_id = [r.set_index("id")["samples"].map(json.loads) for r in runs]
+    votes = [majority_vote(sum((s[i] for s in by_id), [])) for i in base["id"]]
+    base["pred"] = [v[0] for v in votes]
+    base["agreement"] = [round(v[1], 3) for v in votes]
+    return add_correctness(base)
+
+
+def exec_error_table(runs: dict[str, pd.DataFrame], top: int = 6) -> pd.DataFrame:
+    """Most frequent code execution errors (first sample of every problem) for runs that execute code."""
+    rows = {}
+    for k, r in runs.items():
+        if "exec_error" not in r.columns:
+            continue
+        msgs = r["exec_error"].dropna().astype(str).str.split(":").str[0]
+        rows[k] = msgs.value_counts().head(top)
+    return pd.DataFrame(rows).fillna(0).astype(int)
 

@@ -211,6 +211,7 @@ except Exception:
     pass
 
 decimal.getcontext().rounding = ROUND_HALF_UP  # school rounding for round(Decimal) and quantize
+fractions.gcd = math.gcd  # removed in Python 3.9, but models still write "from fractions import gcd"
 
 
 def round_half_up(x, ndigits=0):

@@ -9,7 +9,6 @@ import gc
 import json
 import os
 import time
-from collections import Counter
 from dataclasses import dataclass
 from typing import Callable
 
@@ -18,7 +17,7 @@ import pandas as pd
 from .answers import execute_many, extract_answer, extract_code, normalize_answer
 from .config import RESULTS_DIR, SEED
 from .data import parse_json_list
-from .evaluate import add_correctness, log_metrics, summarize
+from .evaluate import add_correctness, log_metrics, majority_vote, summarize
 
 # ---------------------------------------------------------------- prompts
 
@@ -341,15 +340,6 @@ def answers_from_texts(texts: list[list[str]], mode: str) -> tuple[list[list], l
         answers.append([a for a, _ in pairs])
         errors.append([e for _, e in pairs])
     return answers, errors
-
-
-def majority_vote(answers: list) -> tuple[str | None, float]:
-    """Most frequent non-empty answer and its share among all samples. Ties go to the earliest sample."""
-    valid = [a for a in answers if a is not None and a == a]  # a == a filters NaN
-    if not valid:
-        return None, 0.0
-    answer, count = Counter(valid).most_common(1)[0]
-    return answer, count / len(answers)
 
 
 def default_run_name(strategy: str, n_samples: int = 1, extra_samples: int = 0) -> str:
