@@ -10,6 +10,7 @@ import json
 import os
 import time
 from dataclasses import dataclass
+from functools import partial
 from typing import Callable
 
 import pandas as pd
@@ -53,6 +54,31 @@ POT_INSTRUCTIONS = (
     "- повертай лише число, без одиниць вимірювання."
 )
 
+# Reference added by the *_ref strategies. Written after the error analysis in 03_error_analysis:
+# unit relations (U-MASS), reading what is asked (F-REDUCE), school rounding (N-ROUND)
+# and the answer format for dividing a whole number by 10/100/1000 (D-MUL10).
+REFERENCE_UNITS = (
+    "Довідка:\n"
+    "- маса: 1 т = 10 ц = 1000 кг; 1 ц = 100 кг; 1 кг = 1000 г;\n"
+    "- довжина: 1 км = 1000 м; 1 м = 10 дм = 100 см = 1000 мм; 1 дм = 10 см; 1 см = 10 мм;\n"
+    "- час: 1 доба = 24 год; 1 год = 60 хв; 1 хв = 60 с;\n"
+    "- площа: 1 м² = 100 дм² = 10 000 см²; 1 а = 100 м²; 1 га = 10 000 м²;\n"
+    "- об'єм: 1 м³ = 1000 дм³; 1 дм³ = 1000 см³; 1 л = 1 дм³."
+)
+REFERENCE_RULES = (
+    "Важливо:\n"
+    "- уважно прочитай, що саме питають, і відповідай саме на це: якщо питають знаменник, чисельник, "
+    "число, на яке скоротили дріб, або кількість, відповідь — одне число, а не дріб;\n"
+    "- під час округлення цифру розряду збільшуємо на 1, якщо наступна цифра 5, 6, 7, 8 або 9."
+)
+REFERENCE_DIV_RULE = (
+    "- якщо ціле число ділиш на 10, 100 або 1000, запиши відповідь нескоротним звичайним дробом "
+    "(наприклад, 37 : 100 = 37/100, 250 : 1000 = 1/4); якщо ділиш десятковий дріб — десятковим дробом."
+)
+REFERENCE = f"{REFERENCE_UNITS}\n{REFERENCE_RULES}\n{REFERENCE_DIV_RULE}"
+REFERENCE_NO_DIV = f"{REFERENCE_UNITS}\n{REFERENCE_RULES}"
+
+
 # Hand-written demonstrations of the PoT format (own problems, not from the dataset):
 # a decimal answer, a fraction answer and rounding of an integer.
 POT_EXAMPLES = [
@@ -94,9 +120,13 @@ def build_zero_shot(row: dict) -> list[dict]:
     return [_user(f"{ZERO_SHOT_INSTRUCTIONS}\n\nЗадача: {_problem(row)}")]
 
 
-def build_cot(row: dict) -> list[dict]:
-    """Baseline zero-shot chain-of-thought (as in the organizers' reference run)."""
-    return [_user(f"{COT_INSTRUCTIONS}\n\nЗадача: {_problem(row)}")]
+def _with_reference(instructions: str, reference: str) -> str:
+    return f"{instructions}\n{reference}" if reference else instructions
+
+
+def build_cot(row: dict, reference: str = "") -> list[dict]:
+    """Zero-shot chain-of-thought. Without reference it is the baseline (as in the organizers' reference run)."""
+    return [_user(f"{_with_reference(COT_INSTRUCTIONS, reference)}\n\nЗадача: {_problem(row)}")]
 
 
 class FewShotSelector:
@@ -181,14 +211,15 @@ def build_few_shot_cot(row: dict, selector: FewShotSelector, context: SkillConte
     return messages
 
 
-def build_pot(row: dict, context: SkillContext | None = None) -> list[dict]:
+def build_pot(row: dict, context: SkillContext | None = None, reference: str = "") -> list[dict]:
     """Program-of-Thought / tool use: the model writes solution(), we execute it.
 
     With a SkillContext the last turn also names the topic and the expected answer type.
+    With a reference the instructions also include the reference block (units, rules).
     """
     messages = []
     for i, (ex_problem, ex_solution) in enumerate(POT_EXAMPLES):
-        prefix = f"{POT_INSTRUCTIONS}\n\n" if i == 0 else ""
+        prefix = f"{_with_reference(POT_INSTRUCTIONS, reference)}\n\n" if i == 0 else ""
         messages.append(_user(f"{prefix}Задача: {ex_problem}"))
         messages.append(_assistant(ex_solution))
     extra = f"{context.topic(row)}{context.format_hint(row)}" if context else ""
@@ -211,6 +242,9 @@ STRATEGIES: dict[str, Strategy] = {
     "cot": Strategy(build_cot, "text", 1024),
     "few_shot_cot": Strategy(build_few_shot_cot, "text", 1024),
     "pot": Strategy(build_pot, "code", 1024),
+    # CoT / PoT with the reference block (units, reading the question, rounding, division format)
+    "cot_ref": Strategy(partial(build_cot, reference=REFERENCE), "text", 1024),
+    "pot_ref": Strategy(partial(build_pot, reference=REFERENCE), "code", 1024),
 }
 
 
