@@ -1,0 +1,5 @@
+source,strategy,solved,pass_rate,truncated
+synthetic,cot_ref,0.995,0.971,0.0
+synthetic,pot_ref,0.931,0.901,0.0
+train,cot_ref,0.999,0.979,0.0
+train,pot_ref,0.964,0.95,0.0
