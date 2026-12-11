@@ -5,6 +5,7 @@ They are never applied to test problems: test answers always come from Gemma / M
 """
 from __future__ import annotations
 
+import dataclasses
 import json
 import math
 import random
@@ -461,14 +462,16 @@ def train_lora(base_model_id: str, records_path: Path, output_dir: Path, cfg: Tr
     tokenizer = AutoTokenizer.from_pretrained(base_model_id)
     model = load_hf_model(base_model_id)
 
-    args = SFTConfig(
+    # Warmup as a number of steps: newer transformers removed warmup_ratio.
+    total_steps = math.ceil(len(dataset) / (cfg.batch_size * cfg.grad_accum) * cfg.epochs)
+    options = dict(
         output_dir=str(output_dir),
         num_train_epochs=cfg.epochs,
         per_device_train_batch_size=cfg.batch_size,
         gradient_accumulation_steps=cfg.grad_accum,
         learning_rate=cfg.learning_rate,
         lr_scheduler_type="cosine",
-        warmup_ratio=cfg.warmup_ratio,
+        warmup_steps=max(1, round(cfg.warmup_ratio * total_steps)),
         max_length=cfg.max_length,
         completion_only_loss=True,
         bf16=True,
@@ -479,6 +482,13 @@ def train_lora(base_model_id: str, records_path: Path, output_dir: Path, cfg: Tr
         report_to="none",
         seed=cfg.seed,
     )
+    # Options this TRL / transformers version does not know are dropped (with a message) instead of failing.
+    known = {f.name for f in dataclasses.fields(SFTConfig)}
+    dropped = sorted(set(options) - known)
+    if dropped:
+        print("SFTConfig: unsupported options dropped:", dropped)
+    args = SFTConfig(**{k: v for k, v in options.items() if k in known})
+    print(f"Training: {len(dataset)} examples, {total_steps} optimizer steps")
     peft_config = LoraConfig(r=cfg.lora_r, lora_alpha=cfg.lora_alpha, lora_dropout=cfg.lora_dropout,
                              target_modules=_lora_targets(base_model_id), task_type="CAUSAL_LM")
     trainer = SFTTrainer(model=model, args=args, train_dataset=dataset, processing_class=tokenizer,
