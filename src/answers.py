@@ -224,6 +224,10 @@ def round_half_up(x, ndigits=0):
     return int(r) if ndigits <= 0 else r
 
 
+# The prompt says round_half_up is available; models sometimes still import it from math or decimal.
+math.round_half_up = decimal.round_half_up = round_half_up
+
+
 code = sys.stdin.read()
 ns = {"__name__": "__main__", "math": math, "fractions": fractions, "decimal": decimal,
       "Fraction": Fraction, "Decimal": Decimal, "ROUND_HALF_UP": ROUND_HALF_UP, "round_half_up": round_half_up}

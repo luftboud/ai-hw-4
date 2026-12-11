@@ -3,6 +3,11 @@
 vllm>=0.8.5
 transformers>=4.50
 huggingface_hub>=0.30
+# fine-tuning (05)
+trl>=0.20
+peft>=0.15
+accelerate
+datasets
 pandas>=2.0
 numpy
 scikit-learn

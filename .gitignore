@@ -13,3 +13,6 @@ data/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# fine-tuned models (adapters and merged weights)
+models/

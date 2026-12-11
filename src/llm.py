@@ -309,12 +309,17 @@ def generate(
     max_tokens: int = 1024,
     n: int = 1,
     seed: int = SEED,
+    chat_template_kwargs: dict | None = None,
 ) -> list[Generation]:
-    """Batched generation with the model's chat template. temperature=0 means greedy decoding."""
+    """Batched generation with the model's chat template. temperature=0 means greedy decoding.
+
+    chat_template_kwargs go to the chat template, e.g. {"enable_thinking": False} for the Qwen3 teacher.
+    """
     from vllm import SamplingParams
 
     params = SamplingParams(temperature=temperature, top_p=top_p, max_tokens=max_tokens, n=n, seed=seed)
-    outputs = llm.chat(conversations, sampling_params=params, use_tqdm=True)
+    extra = {"chat_template_kwargs": chat_template_kwargs} if chat_template_kwargs else {}
+    outputs = llm.chat(conversations, sampling_params=params, use_tqdm=True, **extra)
     return [
         Generation(
             texts=[o.text for o in out.outputs],
