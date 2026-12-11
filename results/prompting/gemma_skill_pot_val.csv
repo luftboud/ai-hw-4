@@ -1,0 +1,2752 @@
+id,skill,raw_output,finish_reason,num_tokens,exec_error,samples,n_used,pred,agreement,gold,correct,value_match
+eb0e2e,MOTION,"План: обчислимо відстань, використовуючи формулу відстань = швидкість * час.
+```python
+def solution():
+    speed = 27
+    time = 2
+    distance = speed * time
+    return int(distance)
+```",stop,59,,"[""54""]",1,54,1.0,54,True,True
+77322a,MOTION,"План: обчислимо час, поділивши відстань на швидкість.
+```python
+def solution():
+    distance = 90
+    speed = 30
+    return int(distance / speed)
+```",stop,50,,"[""3""]",1,3,1.0,3,True,True
+681dce,WORD-1,"План: помножимо кількість пакетів на кількість яблук в кожному пакеті.
+```python
+def solution():
+    return 9 * 25
+```",stop,40,,"[""225""]",1,225,1.0,225,True,True
+40724b,N-GCD,"План: використаємо алгоритм Евкліда для знаходження найбільшого спільного дільника.
+```python
+from fractions import Fraction
+
+
+def solution():
+    a = 128
+    b = 144
+    while(b):
+        a, b = b, a % b
+    return Fraction(a, 1)
+```",stop,80,,"[""16""]",1,16,1.0,16,True,True
+7a8789,N-ROUND,"План: округлимо число до тисяч за шкільним правилом.
+```python
+def solution():
+    return round_half_up(465501, -3)
+```",stop,46,,"[""466000""]",1,466000,1.0,466000,True,True
+501430,G-VOL,"План: обчислимо висоту, поділивши об'єм на площу основи.
+```python
+def solution():
+    volume = 240
+    base_area = 30
+    height = volume / base_area
+    return int(height)
+```",stop,64,,"[""8""]",1,8,1.0,8,True,True
+ef463c,N-MUL-MULTI,"План: виконаємо множення вручну.
+```python
+def solution():
+    return 204 * 87
+```",stop,31,,"[""17748""]",1,17748,1.0,17748,True,True
+1a3aee,P-PCT,"План:  Знайдемо 1% числа, а потім помножимо на 100.
+```python
+def solution():
+    percent = 411 / 0.6
+    return round_half_up(percent, -2)
+```",stop,62,,"[""700""]",1,700,1.0,685,False,False
+07758d,N-DIVTEST,"План: перевіримо кожне число на ділимість на 2. Якщо число ділиться на 2, то відповідь буде 1, інакше — 0.
+```python
+def solution():
+    numbers = [938, 307, 817, 223, 901, 883, 157, 437]
+    count = 0
+    for number in numbers:
+        if number % 2 == 0:
+            count += 1
+    return count
+```",stop,130,,"[""1""]",1,1,1.0,1,True,True
+d51560,U-TIME,"План: помножимо години на 60, а потім додамо хвилини.
+```python
+def solution():
+    hours = 12
+    minutes = 52
+    total_minutes = hours * 60 + minutes
+    return total_minutes
+```",stop,64,,"[""772""]",1,772,1.0,772,True,True
+80d5de,D-SUB,"План: віднімемо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""26.38"") - Decimal(""23.3"")
+```",stop,48,,"[""3.08""]",1,3.08,1.0,3.08,True,True
+0b7db2,WORD-1,"План: помножимо кількість кілометрів, які проходить група щодня, на кількість днів.
+```python
+def solution():
+    return 9 * 7
+```",stop,41,,"[""63""]",1,63,1.0,63,True,True
+2c19d5,U-LEN,"План: помножимо дюйма на 10, щоб перевести його в сантиметри.
+```python
+def solution():
+    return 2 * 10
+```",stop,42,,"[""20""]",1,20,1.0,20,True,True
+dcbeb4,G-VOL,"План: обчислимо об'єм прямокутного паралелепіпеда за формулою V = a * b * c, де a, b, c - довжина, ширина та висота відповідно.
+```python
+def solution():
+    a = 6
+    b = 9
+    c = 12
+    return a * b * c
+```",stop,83,,"[""648""]",1,648,1.0,648,True,True
+5c0dc6,MOTION,"План: обчислимо відстань, яку проїхав кожен автобус за 6 годин, а потім додамо ці відстані, щоб знайти загальну початкову відстань.
+```python
+def solution():
+    speed1 = 78
+    speed2 = 56
+    time = 6
+    distance1 = speed1 * time
+    distance2 = speed2 * time
+    return distance1 + distance2
+```",stop,100,,"[""804""]",1,804,1.0,804,True,True
+8be40e,D-ADD,"План: додамо два десяткові дроби, використовуючи Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""5.7"") + Decimal(""9.5"")
+```",stop,48,,"[""15.2""]",1,15.2,1.0,15.2,True,True
+38761b,N-DIVTEST,"План: перевіримо кожне число на ділимість на 10. Число ділиться на 10, якщо його остання цифра дорівнює 0.
+```python
+def solution():
+    count = 0
+    numbers = [400, 441, 460, 969, 940, 924, 194, 865]
+    for number in numbers:
+        if number % 10 == 0:
+            count += 1
+    return count
+```",stop,132,,"[""3""]",1,3,1.0,3,True,True
+f87437,EQ-MUL,"План: щоб знайти x, поділимо обидві частини рівняння на 9.
+```python
+def solution():
+    x = 63 / 9
+    return int(x)
+```",stop,48,,"[""7""]",1,7,1.0,7,True,True
+727f0a,MOTION,"План: обчислимо відстань, яку проїхав кожен катер, а потім додамо їх, щоб знайти загальну відстань.
+```python
+def solution():
+    speed1 = 36
+    speed2 = 29
+    time = 9
+    distance1 = speed1 * time
+    distance2 = speed2 * time
+    return distance1 + distance2
+```",stop,90,,"[""585""]",1,585,1.0,585,True,True
+c6653c,F-MIXED,"План: виділимо цілу частину з неправильного дробу, використовуючи Fraction.
+```python
+from fractions import Fraction
+
+
+def solution():
+    return Fraction(52 // 9, 1)
+```",stop,51,,"[""5""]",1,5,1.0,5,True,True
+cbb079,N-GCD,"План: використаємо алгоритм Евкліда для знаходження найбільшого спільного дільника.
+```python
+from fractions import Fraction
+
+
+def solution():
+    a = 70
+    b = 42
+    while(b):
+        a, b = b, a % b
+    return Fraction(a, 1)
+```",stop,78,,"[""14""]",1,14,1.0,14,True,True
+c414a1,F-REDUCE,"План: поділимо чисельник і знаменник на найбільший спільний дільник (НСД) цих чисел.
+```python
+def solution():
+    from fractions import Fraction
+    fraction = Fraction(20, 80)
+    return fraction.denominator
+```",stop,65,,"[""4""]",1,4,1.0,4,True,True
+2c718e,G-VOL,"План: обчислимо висоту, використовуючи формулу об'єму паралелепіпеда: об'єм = площа основи * висота.
+```python
+def solution():
+    volume = 280
+    base_area = 70
+    height = volume / base_area
+    return int(height)
+```",stop,79,,"[""4""]",1,4,1.0,4,True,True
+db5d9e,U-MASS,"План: переведемо центнери в кілограми, використовуючи коефіцієнт переведення 1 ц = 100 кг.
+```python
+def solution():
+    cents = 18
+    kilograms = 51
+    total_kilograms = (cents * 100) + kilograms
+    return total_kilograms
+```",stop,85,,"[""1851""]",1,1851,1.0,1851,True,True
+850567,D-ADD,"План: додамо два десяткові дроби, використовуючи Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""5.9"") + Decimal(""3.8"")
+```",stop,48,,"[""9.7""]",1,9.7,1.0,9.7,True,True
+d065d4,N-DIVTEST,"План: перевіримо кожне число на ділимість на 5. Якщо число ділиться на 5, то остача від ділення на 5 дорівнює 0.
+```python
+def solution():
+    numbers = [519, 535, 520, 952, 972, 877, 781, 913]
+    count = 0
+    for number in numbers:
+        if number % 5 == 0:
+            count += 1
+    return count
+```",stop,132,,"[""2""]",1,2,1.0,2,True,True
+9b3be0,N-GCD,"План: використаємо алгоритм Евкліда для знаходження найбільшого спільного дільника.
+```python
+from fractions import Fraction
+
+
+def solution():
+    a = 112
+    b = 42
+    while(b):
+        a, b = b, a % b
+    return Fraction(a, 1)
+```",stop,79,,"[""14""]",1,14,1.0,14,True,True
+ff4457,N-SUB-MULTI,"План: виконаємо віднімання чисел стовпчиком.
+```python
+def solution():
+    return 568
+```",stop,31,,"[""568""]",1,568,1.0,568,True,True
+094017,F-REDUCE,"План: знайдемо найбільший спільний дільник для чисельника і знаменника, а потім поділимо обидва на цей дільник.
+```python
+from fractions import Fraction
+
+
+def solution():
+    fraction = Fraction(27, 36)
+    fraction.numerator //= 9
+    return fraction.numerator
+```",stop,79,AttributeError: property 'numerator' of 'Fraction' object has no setter,[null],1,,0.0,3,False,False
+1f19c9,N-DIVREM,"План: обчислимо остачу від ділення 88 на 3.
+```python
+def solution():
+    return 88 % 3
+```",stop,37,,"[""1""]",1,1,1.0,1,True,True
+15e5bc,N-MUL-MULTI,"План: виконаємо множення 333 на 58.
+```python
+def solution():
+    return 333 * 58
+```",stop,37,,"[""19314""]",1,19314,1.0,19314,True,True
+85bed1,N-ORDER,"План: спочатку виконуємо множення, а потім віднімання.
+```python
+def solution():
+    return 147 - 18 * 7
+```",stop,41,,"[""21""]",1,21,1.0,21,True,True
+260679,D-ADD,"План: додамо два десяткові дроби, використовуючи Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""4.6"") + Decimal(""7.8"")
+```",stop,48,,"[""12.4""]",1,12.4,1.0,12.4,True,True
+48d459,AVG,"План: додамо всі числа, а потім поділимо суму на кількість чисел.
+```python
+def solution():
+    sum_numbers = 45 + 48 + 43 + 32
+    count_numbers = 4
+    return int(sum_numbers / count_numbers)
+```",stop,71,,"[""42""]",1,42,1.0,42,True,True
+41e2a2,N-LCM,"План: знайдемо найбільший спільний дільник (НСД) чисел 8 і 28, а потім використаємо формулу для знаходження НСЛК: НСЛК(a, b) = (a * b) / НСД(a, b).
+```python
+from fractions import Fraction
+
+
+def solution():
+    nsd = Fraction(8, 28).gcd()
+    return (8 * 28) // nsd
+```",stop,108,AttributeError: 'Fraction' object has no attribute 'gcd',[null],1,,0.0,56,False,False
+4dd75f,N-ORDER,"План: спочатку виконуємо множення, а потім додавання.
+```python
+def solution():
+    return 74 + (6 * 3)
+```",stop,39,,"[""92""]",1,92,1.0,92,True,True
+809211,G-AREA,"План: знайдемо корінь квадратний з площі квадрата, щоб знайти довжину його сторони.
+```python
+import math
+
+def solution():
+    side = math.sqrt(9)
+    return int(side)
+```",stop,57,,"[""3""]",1,3,1.0,3,True,True
+0d621a,D-MUL10,"План: помножимо число на 10, перемістивши десяткову кому на одну позицію вправо.
+```python
+def solution():
+    return 58.6 * 10
+```",stop,50,,"[""586""]",1,586,1.0,586,True,True
+ec2cfc,N-ROUND,"План: округлимо число до сотень за шкільним правилом.
+```python
+def solution():
+    return round_half_up(836463, -2)
+```",stop,45,,"[""836500""]",1,836500,1.0,836500,True,True
+b16734,D-SUB,"План: віднімемо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""8.38"") - Decimal(""4.1"")
+```",stop,46,,"[""4.28""]",1,4.28,1.0,4.28,True,True
+4dcd35,D-MUL10,"План: помножимо число 5,15 на 100, перемістивши десяткову кому на 2 позиції вправо.
+```python
+def solution():
+    return 5.15 * 100
+```",stop,58,,"[""515""]",1,515,1.0,515,True,True
+2fec42,N-SUB-MULTI,"План: виконаємо віднімання чисел стовпчиком.
+```python
+def solution():
+    return 685
+```",stop,31,,"[""685""]",1,685,1.0,685,True,True
+d242a6,N-LCM,"План: обчислимо НСК за допомогою розкладу на прості множники.
+```python
+from fractions import Fraction
+
+
+def solution():
+    def gcd(a, b):
+        while(b):
+            a, b = b, a % b
+        return a
+
+    def lcm(a, b):
+        return (a * b) // gcd(a, b)
+
+    return lcm(63, 54)
+```",stop,101,,"[""378""]",1,378,1.0,378,True,True
+dfd956,WORD-1,"План: поділимо довжину стрічки на довжину одного відрізка.
+```python
+def solution():
+    return 120 // 12
+```",stop,42,,"[""10""]",1,10,1.0,10,True,True
+b16b89,F-MIXED,"План: виділимо цілу частину з неправильного дробу, використовуючи Fraction.
+```python
+from fractions import Fraction
+
+
+def solution():
+    return Fraction(117, 10)
+```",stop,50,,"[""117/10""]",1,117/10,1.0,11,False,False
+230dad,N-LCM,"План: обчислимо НСК за допомогою розкладу на прості множники.
+```python
+from fractions import Fraction
+
+
+def solution():
+    def gcd(a, b):
+        while(b):
+            a, b = b, a % b
+        return a
+
+    def lcm(a, b):
+        return (a * b) // gcd(a, b)
+
+    return lcm(21, 35)
+```",stop,101,,"[""105""]",1,105,1.0,105,True,True
+861bea,N-POWER,"План: обчислимо квадрат числа 7, а потім додамо 13.
+```python
+def solution():
+    return 7**2 + 13
+```",stop,40,,"[""62""]",1,62,1.0,62,True,True
+789cd1,AVG,"План: додамо всі числа, а потім поділимо суму на кількість чисел.
+```python
+def solution():
+    sum_numbers = 16 + 15 + 27 + 26
+    count_numbers = 4
+    return int(sum_numbers / count_numbers)
+```",stop,71,,"[""21""]",1,21,1.0,21,True,True
+1f500d,N-SUB-MULTI,"План: виконаємо віднімання чисел стовпчиком.
+```python
+def solution():
+    return 715 - 706
+```",stop,36,,"[""9""]",1,9,1.0,9,True,True
+25ce93,N-MUL-MULTI,"План: виконаємо множення вручну.
+```python
+def solution():
+    return 493 * 68
+```",stop,31,,"[""33524""]",1,33524,1.0,33524,True,True
+36a00e,EQ-ADD-SUB,"План: віднімемо 379 від обох частин рівняння, щоб знайти значення x.
+```python
+def solution():
+    return 635 - 379
+```",stop,47,,"[""256""]",1,256,1.0,256,True,True
+438973,N-MUL-MULTI,"План: обчислимо добуток 120 на 25.
+```python
+def solution():
+    return 120 * 25
+```",stop,39,,"[""3000""]",1,3000,1.0,3000,True,True
+9c6396,D-MUL10,"План: поділимо 926 на 1000.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""926"") / Decimal(""1000"")
+```",stop,49,,"[""0.926""]",1,0.926,1.0,463/500,False,True
+4d32a8,EQ-ADD-SUB,"План: щоб знайти x, віднімемо 340 від обох боків рівняння.
+```python
+def solution():
+    return 361 - 340
+```",stop,46,,"[""21""]",1,21,1.0,21,True,True
+0412b9,EQ-MUL,"План: виразимо x, помноживши обидві частини рівняння на x, а потім поділимо обидві частини на 5.
+```python
+def solution():
+    x = 20 / 5
+    return int(x)
+```",stop,62,,"[""4""]",1,4,1.0,4,True,True
+59a071,N-DIV-MULTI,"План: виконаємо ділення 8010 на 2.
+```python
+def solution():
+    return 8010 / 2
+```",stop,37,,"[""4005""]",1,4005,1.0,4005,True,True
+8ff59c,N-ROUND,"План: округлимо число до сотень за шкільним правилом.
+```python
+def solution():
+    return round_half_up(599659, -2)
+```",stop,45,,"[""599700""]",1,599700,1.0,599700,True,True
+fe224c,N-POWER,"План: спочатку обчислимо квадрат числа 4, а потім додамо 14.
+```python
+def solution():
+    return (4**2) + 14
+```",stop,43,,"[""30""]",1,30,1.0,30,True,True
+3be343,N-GCD,"План: використаємо алгоритм Евкліда для знаходження найбільшого спільного дільника.
+```python
+from fractions import Fraction
+
+
+def solution():
+    a = 81
+    b = 45
+    while(b):
+        a, b = b, a % b
+    return Fraction(a, 1)
+```",stop,78,,"[""9""]",1,9,1.0,9,True,True
+317d9a,N-POWER,"План: обчислимо квадрат числа 16.
+```python
+def solution():
+    return 16 * 16
+```",stop,32,,"[""256""]",1,256,1.0,256,True,True
+c846f7,N-LCM,"План: знайдемо найбільший спільний дільник (НСД) чисел 16 і 10, а потім помножимо їх на 1, щоб отримати найменше спільне кратне.
+```python
+from fractions import Fraction
+
+
+def solution():
+    return Fraction(16 * 10, math.gcd(16, 10))
+```",stop,89,,"[""80""]",1,80,1.0,80,True,True
+577d37,N-DIVTEST,"План: перевіримо, чи ділиться кожне число на 10. Число ділиться на 10, якщо його остання цифра дорівнює 0.
+```python
+def solution():
+    count = 0
+    for num in [931, 242, 232, 557, 741, 155, 390, 587]:
+        if num % 10 == 0:
+            count += 1
+    return count
+```",stop,125,,"[""1""]",1,1,1.0,1,True,True
+02e697,EQ-ADD-SUB,"План: щоб знайти x, віднімемо 143 від 196.
+```python
+def solution():
+    x = 196 - 143
+    return x
+```",stop,49,,"[""53""]",1,53,1.0,53,True,True
+121abb,U-MASS,"План: поділимо кілограми на кількість кілограмів в центнері.
+```python
+def solution():
+    return 3900 / 100
+```",stop,44,,"[""39""]",1,39,1.0,39,True,True
+d1711c,N-ADD-MULTI,"План: додамо числа стовпчиком.
+```python
+def solution():
+    return 1330
+```",stop,29,,"[""1330""]",1,1330,1.0,1330,True,True
+677819,U-TIME,"План: переведемо години в хвилини, додавши їх до хвилин.
+```python
+def solution():
+    hours = 12
+    minutes = 58
+    total_minutes = hours * 60 + minutes
+    return total_minutes
+```",stop,62,,"[""778""]",1,778,1.0,778,True,True
+4bcb0e,U-TIME,"План: переведемо години в хвилини, додавши їх до хвилин.
+```python
+def solution():
+    hours = 17
+    minutes = 46
+    total_minutes = hours * 60 + minutes
+    return total_minutes
+```",stop,62,,"[""1066""]",1,1066,1.0,1066,True,True
+ab74fe,N-ADD-MULTI,"План: додамо числа стовпчиком.
+```python
+def solution():
+    return 845
+```",stop,28,,"[""845""]",1,845,1.0,845,True,True
+510591,G-AREA,"План: знайдемо квадратний корінь з площі квадрата.
+```python
+import math
+
+def solution():
+    side = math.sqrt(169)
+    return int(side)
+```",stop,49,,"[""13""]",1,13,1.0,13,True,True
+0452cb,U-LEN,"План: переведемо метри в сантиметри, а потім додамо сантиметри.
+```python
+def solution():
+    meters = 12
+    centimeters = 34
+    total_centimeters = meters * 100 + centimeters
+    return total_centimeters
+```",stop,66,,"[""1234""]",1,1234,1.0,1234,True,True
+10d38f,WORD-2,"План: обчислимо кількість стільців біля столів, а потім додамо 2 окремі стільці.
+```python
+def solution():
+    chairs_at_tables = 6 * 8
+    total_chairs = chairs_at_tables + 2
+    return total_chairs
+```",stop,70,,"[""50""]",1,50,1.0,50,True,True
+fe9fac,EQ-MUL,"План: поділимо обидві частини рівняння на 7, щоб знайти значення x.
+```python
+def solution():
+    return 105 / 7
+```",stop,42,,"[""15""]",1,15,1.0,15,True,True
+dd9a7e,N-DIVTEST,"План: перевіримо кожне число на ділимість на 2. Якщо число ділиться на 2, то відповідь буде 1, інакше — 0.
+```python
+def solution():
+    numbers = [159, 622, 772, 415, 732, 699, 395, 645]
+    count = 0
+    for number in numbers:
+        if number % 2 == 0:
+            count += 1
+    return count
+```",stop,130,,"[""3""]",1,3,1.0,3,True,True
+1c5df9,AVG,"План: обчислимо суму чисел і поділимо її на кількість чисел.
+```python
+from fractions import Fraction
+
+
+def solution():
+    sum_numbers = 51 + 55 + 65
+    return sum_numbers // 3
+```",stop,59,,"[""57""]",1,57,1.0,57,True,True
+f6aa03,P-PCT,"План: обчислимо 20% від 405 грн, а потім округлимо результат до цілого числа.
+```python
+def solution():
+    price = Decimal(""405"")
+    discount_percentage = Decimal(""20"") / 100
+    discount_amount = price * discount_percentage
+    return int(round_half_up(discount_amount, -2))
+```",stop,93,,"[""100""]",1,100,1.0,81,False,False
+a54b3b,N-SUB-MULTI,"План: виконаємо віднімання чисел стовпчиком.
+```python
+def solution():
+    return 320 - 228
+```",stop,36,,"[""92""]",1,92,1.0,92,True,True
+78845e,N-ORDER,"План: спочатку виконуємо множення, а потім додавання.
+```python
+def solution():
+    return 43 - 13 * 3
+```",stop,39,,"[""4""]",1,4,1.0,4,True,True
+bd37cd,D-SUB,"План: віднімемо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""17.54"") - Decimal(""15.8"")
+```",stop,48,,"[""1.74""]",1,1.74,1.0,1.74,True,True
+f9c366,N-LCM,"План: знайдемо найбільший спільний дільник (НСД) чисел 21 і 18, а потім використаємо формулу: НСК(a, b) = (a * b) / НСД(a, b).
+```python
+from fractions import Fraction
+
+
+def solution():
+    gcd = Fraction(18, 21).gcd()
+    return (21 * 18) // gcd
+```",stop,100,AttributeError: 'Fraction' object has no attribute 'gcd',[null],1,,0.0,126,False,False
+30b24f,F-REDUCE,"План: знайдемо найбільший спільний дільник для чисельника і знаменника, а потім поділимо обидва на цей дільник.
+```python
+from fractions import Fraction
+
+
+def solution():
+    fraction = Fraction(100, 140)
+    fraction.numerator //= 2
+    fraction.denominator //= 2
+    return fraction.numerator
+```",stop,90,AttributeError: property 'numerator' of 'Fraction' object has no setter,[null],1,,0.0,5,False,False
+797a33,WORD-1,"План: помножимо кількість яблук в одному пакеті на кількість пакетів.
+```python
+def solution():
+    return 20 * 3
+```",stop,39,,"[""60""]",1,60,1.0,60,True,True
+b5fc68,D-ADD,"План: додамо два десяткові дроби, використовуючи Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""2.8"") + Decimal(""9.5"")
+```",stop,48,,"[""12.3""]",1,12.3,1.0,12.3,True,True
+51b493,N-GCD,"План: використаємо алгоритм Евкліда для знаходження найбільшого спільного дільника.
+```python
+from fractions import Fraction
+
+
+def solution():
+    a = 108
+    b = 90
+    while(b):
+        a, b = b, a % b
+    return a
+```",stop,73,,"[""18""]",1,18,1.0,18,True,True
+a5c58c,N-DIV-MULTI,"План: виконаємо ділення 8012 на 2.
+```python
+def solution():
+    return 8012 // 2
+```",stop,37,,"[""4006""]",1,4006,1.0,4006,True,True
+447eb7,D-SUB,"План: віднімемо два десяткових дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""26.86"") - Decimal(""8.9"")
+```",stop,47,,"[""17.96""]",1,17.96,1.0,17.96,True,True
+39eb50,P-PCT,"План: перетворимо 105 у десятковий дріб, поділимо на 0.6 і помножимо на 100.
+```python
+def solution():
+    x = 105 / Decimal(""0.6"") * Decimal(""100"")
+    return int(x)
+```",stop,76,,"[""17500""]",1,17500,1.0,175,False,False
+d39318,D-MUL10,"План: поділимо 48,76 на 1000.
+```python
+from decimal import Decimal
+
+def solution():
+    num = Decimal(""48.76"")
+    return num / Decimal(""1000"")
+```",stop,58,,"[""0.04876""]",1,0.04876,1.0,0.04876,True,True
+7510c3,N-ROUND,"План: округлимо число до тисяч за шкільним правилом.
+```python
+def solution():
+    return round_half_up(931479, -3)
+```",stop,46,,"[""931000""]",1,931000,1.0,931000,True,True
+0da006,N-DIVREM,"План: обчислимо частку та остачу від ділення 94 на 6.
+```python
+def solution():
+    return 94 % 6
+```",stop,40,,"[""4""]",1,4,1.0,4,True,True
+4c8da3,N-MUL-MULTI,"План: виконаємо множення 59 на 82.
+```python
+def solution():
+    return 59 * 82
+```",stop,35,,"[""4838""]",1,4838,1.0,4838,True,True
+5007b4,N-ROUND,"План: округлимо число до тисяч за шкільним правилом.
+```python
+def solution():
+    return round_half_up(5006, -3)
+```",stop,44,,"[""5000""]",1,5000,1.0,5000,True,True
+224e22,N-MUL-MULTI,"План: виконаємо множення, використовуючи стандартний алгоритм.
+```python
+def solution():
+    return 254 * 18
+```",stop,37,,"[""4572""]",1,4572,1.0,4572,True,True
+301d28,G-AREA,"План: знайдемо квадратний корінь з площі квадрата, щоб знайти довжину його сторони.
+```python
+import math
+
+def solution():
+    side = math.sqrt(529)
+    return int(side)
+```",stop,59,,"[""23""]",1,23,1.0,23,True,True
+aea3ba,EQ-ADD-SUB,"План: додамо 80 до обох частин рівняння, щоб виділити x.
+```python
+def solution():
+    return 266 + 80
+```",stop,43,,"[""346""]",1,346,1.0,346,True,True
+bd173f,EQ-MUL,"План: знайдемо x, поділивши обидві частини рівняння на 4.
+```python
+def solution():
+    x = 28 / 4
+    return int(x)
+```",stop,48,,"[""7""]",1,7,1.0,7,True,True
+54e4e4,U-MASS,"План: поділимо кілограми на 1000, щоб отримати тонни.
+```python
+def solution():
+    return 24000 / 1000
+```",stop,48,,"[""24""]",1,24,1.0,24,True,True
+5dfb9a,N-LCM,"План: знайдемо найбільший спільний дільник (НСД) чисел 49 і 14, а потім використаємо формулу для знаходження НСЛК: НСЛК(a, b) = (a * b) / НСД(a, b).
+```python
+from fractions import Fraction
+
+
+def solution():
+    nsd = Fraction(14, 49).limit_denominator()
+    return (49 * 14) // nsd.numerator
+```",stop,115,,"[""343""]",1,343,1.0,98,False,False
+529c0c,N-DIV-MULTI,"План: виконаємо ділення 1208 на 4.
+```python
+def solution():
+    return 1208 // 4
+```",stop,37,,"[""302""]",1,302,1.0,302,True,True
+2bf8ff,U-MASS,"План: помножимо кількість центнерів на кількість кілограмів в центнері.
+```python
+def solution():
+    return 34 * 100
+```",stop,43,,"[""3400""]",1,3400,1.0,3400,True,True
+122fe7,WORD-2,"План: обчислимо загальну довжину відрізаної стрічки, а потім віднімемо її від початкової довжини.
+```python
+def solution():
+    total_cut = 260 + 160
+    remaining = 475 - total_cut
+    return remaining
+```",stop,75,,"[""55""]",1,55,1.0,55,True,True
+851f34,N-ROUND,"План: округлимо число до тисяч за шкільним правилом.
+```python
+def solution():
+    return round_half_up(61766, -3)
+```",stop,45,,"[""62000""]",1,62000,1.0,62000,True,True
+62d987,N-POWER,"План: обчислимо квадрат числа 6, а потім додамо 9.
+```python
+def solution():
+    return (6**2) + 9
+```",stop,39,,"[""45""]",1,45,1.0,45,True,True
+9b7511,N-SUB-MULTI,"План: виконаємо віднімання стовпчиком.
+```python
+def solution():
+    return 93
+```",stop,29,,"[""93""]",1,93,1.0,93,True,True
+dcb30d,N-MUL-MULTI,"План: виконаємо множення вручну.
+```python
+def solution():
+    return 183 * 17
+```",stop,31,,"[""3111""]",1,3111,1.0,3111,True,True
+0941e6,N-DIVTEST,"План: перевіримо кожне число на ділимість на 9, сумуючи цифри числа. Якщо сума цифр ділиться на 9, то і число ділиться на 9.
+```python
+def solution():
+    numbers = [376, 513, 436, 788, 585, 504, 861, 525]
+    count = 0
+    for number in numbers:
+        sum_digits = sum(int(digit) for digit in str(number))
+        if sum_digits % 9 == 0:
+            count += 1
+    return count
+```",stop,156,,"[""3""]",1,3,1.0,3,True,True
+79e394,P-PCT,"План: обчислимо 40% від 130, перетворивши відсоток у десятковий дріб і помноживши на число.
+```python
+def solution():
+    return Decimal(0.4) * Decimal(""130"")
+```",stop,63,,"[""52.00000000000000288657986403""]",1,52.00000000000000288657986403,1.0,52,False,False
+b640d9,F-MIXED,"План: виділимо цілу частину з неправильного дробу, використовуючи Fraction.
+```python
+from fractions import Fraction
+
+
+def solution():
+    return Fraction(118, 11).numerator // 11
+```",stop,55,,"[""10""]",1,10,1.0,10,True,True
+ba5c87,D-ADD,"План: додамо два десяткові дроби, використовуючи Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""4.8"") + Decimal(""2.7"")
+```",stop,48,,"[""7.5""]",1,7.5,1.0,7.5,True,True
+048184,WORD-2,"План: спочатку обчислимо загальну кількість борошна після додавання, а потім віднімемо використане.
+```python
+def solution():
+    total = 314 + 151
+    remaining = total - 379
+    return remaining
+```",stop,63,,"[""86""]",1,86,1.0,86,True,True
+74d0ab,G-VOL,"План: обчислимо об'єм прямокутного паралелепіпеда за формулою V = a * b * c, де a, b, c - довжина, ширина та висота відповідно.
+```python
+def solution():
+    a = 9
+    b = 7
+    c = 3
+    return a * b * c
+```",stop,82,,"[""189""]",1,189,1.0,189,True,True
+fd6cb5,N-ROUND,"План: округлимо число до десятків за шкільним правилом.
+```python
+def solution():
+    return round_half_up(28528, -1)
+```",stop,45,,"[""28530""]",1,28530,1.0,28530,True,True
+82a8c7,D-ADD,"План: додамо два десяткові дроби, використовуючи Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""8.7"") + Decimal(""8.3"")
+```",stop,48,,"[""17""]",1,17,1.0,17,True,True
+45eaec,U-LEN,"План: поділимо кількість міліметрів на 1000, щоб отримати метри.
+```python
+def solution():
+    millimeters = 54000
+    meters = millimeters / 1000
+    return int(meters)
+```",stop,62,,"[""54""]",1,54,1.0,54,True,True
+538689,F-MIXED,"План: ділимо 145 на 12, щоб отримати цілу частину та залишок.
+```python
+from fractions import Fraction
+
+
+def solution():
+    return Fraction(145 // 12, 12 % 12)
+```",stop,62,"ZeroDivisionError: Fraction(12, 0)",[null],1,,0.0,12,False,False
+498079,D-SUB,"План: віднімемо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""18.47"") - Decimal(""17.7"")
+```",stop,48,,"[""0.77""]",1,0.77,1.0,0.77,True,True
+8f68dc,N-ROUND,"План: округлимо число до сотень за шкільним правилом.
+```python
+def solution():
+    return round_half_up(494, -2)
+```",stop,42,,"[""500""]",1,500,1.0,500,True,True
+694d3a,G-AREA,"План: знайдемо квадратний корінь з площі, щоб знайти довжину сторони.
+```python
+import math
+from decimal import Decimal
+
+def solution():
+    side = Decimal(math.sqrt(64)).quantize(Decimal(""1""))
+    return int(side)
+```",stop,69,,"[""8""]",1,8,1.0,8,True,True
+3d207f,EQ-ADD-SUB,"План: віднімемо 55 від обох частин рівняння, щоб знайти значення x.
+```python
+def solution():
+    return 94 - 55
+```",stop,44,,"[""39""]",1,39,1.0,39,True,True
+10fa5b,N-DIVTEST,"План: перевіримо кожне число на ділимість на 9, сумуючи цифри числа. Якщо сума цифр ділиться на 9, то і число ділиться на 9.
+```python
+def solution():
+    numbers = [345, 369, 198, 599, 927, 443, 549, 702]
+    count = 0
+    for number in numbers:
+        sum_digits = sum(int(digit) for digit in str(number))
+        if sum_digits % 9 == 0:
+            count += 1
+    return count
+```",stop,156,,"[""5""]",1,5,1.0,5,True,True
+571635,N-POWER,"План: обчислимо квадрат числа 18.
+```python
+def solution():
+    return 18 * 18
+```",stop,32,,"[""324""]",1,324,1.0,324,True,True
+352589,EQ-ADD-SUB,"План: віднімемо 350 від обох частин рівняння, щоб знайти значення x.
+```python
+def solution():
+    return 360 - 350
+```",stop,47,,"[""10""]",1,10,1.0,10,True,True
+2063e8,N-DIV-MULTI,"План: виконаємо ділення 54027 на 9.
+```python
+def solution():
+    return 54027 // 9
+```",stop,39,,"[""6003""]",1,6003,1.0,6003,True,True
+9e74d6,N-MUL-MULTI,"План: виконаємо множення 486 на 75.
+```python
+def solution():
+    return 486 * 75
+```",stop,37,,"[""36450""]",1,36450,1.0,36450,True,True
+64815e,N-POWER,"План: спочатку обчислимо 4 в степені 3, а потім додамо 15.
+```python
+def solution():
+    result = (4**3) + 15
+    return result
+```",stop,51,,"[""79""]",1,79,1.0,79,True,True
+f0248f,N-POWER,"План: спочатку обчислимо 4², а потім віднімемо 6.
+```python
+def solution():
+    result = (4**2) - 6
+    return result
+```",stop,46,,"[""10""]",1,10,1.0,10,True,True
+ec42c9,N-DIV-MULTI,"План: виконаємо ділення.
+```python
+def solution():
+    return 1216 // 2
+```",stop,29,,"[""608""]",1,608,1.0,608,True,True
+07d7ba,N-DIVTEST,"План: перевіримо кожне число на ділимість на 2. Якщо число ділиться на 2, то відповідь буде 1, інакше — 0.
+```python
+def solution():
+    numbers = [994, 915, 836, 508, 367, 409, 193, 770]
+    count = 0
+    for number in numbers:
+        if number % 2 == 0:
+            count += 1
+    return count
+```",stop,130,,"[""4""]",1,4,1.0,4,True,True
+10481d,N-DIV-MULTI,"План: виконаємо ділення 25527 на 3.
+```python
+def solution():
+    return 25527 // 3
+```",stop,39,,"[""8509""]",1,8509,1.0,8509,True,True
+db14f9,EQ-ADD-SUB,"План: щоб знайти x, віднімемо 293 від 581.
+```python
+def solution():
+    x = 581 - 293
+    return x
+```",stop,49,,"[""288""]",1,288,1.0,288,True,True
+349368,F-MIXED,"План: поділимо 64 на 7, щоб знайти цілу частину мішаного числа, а залишок буде дробовою частиною.
+```python
+from fractions import Fraction
+
+def solution():
+    quotient = 64 // 7
+    remainder = 64 % 7
+    mixed_number = Fraction(quotient * 7 + remainder, 7)
+    return mixed_number.numerator / mixed_number.denominator
+```",stop,104,,"[""9.142857143""]",1,9.142857143,1.0,1/7,False,False
+97e625,EQ-MUL,"План: поділимо обидві частини рівняння на 7.
+```python
+def solution():
+    return 203 / 7
+```",stop,36,,"[""29""]",1,29,1.0,29,True,True
+5c969c,U-TIME,"План: перетворимо години в хвилини, помноживши на 60.
+```python
+def solution():
+    hours = 1
+    minutes = 27
+    total_minutes = hours * 60 + minutes
+    return total_minutes
+```",stop,63,,"[""87""]",1,87,1.0,87,True,True
+210611,N-ADD-MULTI,"План: додамо числа стовпчиком, враховуючи кожну розрядність.
+```python
+def solution():
+    return 1075
+```",stop,40,,"[""1075""]",1,1075,1.0,1075,True,True
+9c63eb,AVG,"План: обчислимо суму чисел, а потім поділимо на кількість чисел.
+```python
+from fractions import Fraction
+
+
+def solution():
+    sum_numbers = 5 + 8 + 17
+    return sum_numbers // 3
+```",stop,58,,"[""10""]",1,10,1.0,10,True,True
+3f592f,P-PCT,"План: обчислимо 75% від 192, перетворивши відсоток у десятковий дріб і помноживши на число.
+```python
+def solution():
+    return Decimal(0.75) * Decimal(""192"")
+```",stop,64,,"[""144""]",1,144,1.0,144,True,True
+19cb1b,WORD-1,"План: помножимо кількість груш у кошику на кількість кошиків.
+```python
+def solution():
+    return 50 * 6
+```",stop,39,,"[""300""]",1,300,1.0,300,True,True
+8dfe3a,N-ROUND,"План: визначимо, до якого тисячного розряду округлюємо, і округлимо число відповідно до правила округлення.
+```python
+def solution():
+    return round_half_up(37669, -3)
+```",stop,59,,"[""38000""]",1,38000,1.0,38000,True,True
+68348e,F-REDUCE,"План: знайдемо найбільший спільний дільник для чисельника і знаменника, а потім поділимо обидва на цей дільник.
+```python
+from fractions import Fraction
+
+
+def solution():
+    fraction = Fraction(30, 45)
+    fraction.numerator //= gcd(30, 45)
+    return fraction.numerator
+```",stop,86,NameError: name 'gcd' is not defined,[null],1,,0.0,2,False,False
+e6b031,MOTION,"План: обчислимо відстань, використовуючи формулу відстань = швидкість * час.
+```python
+def solution():
+    speed = 19
+    time = 8
+    distance = speed * time
+    return int(distance)
+```",stop,59,,"[""152""]",1,152,1.0,152,True,True
+8a4ba0,N-DIVREM,"План: виконаємо ділення з остачею і знайдемо остачу.
+```python
+def solution():
+    return 96 % 7
+```",stop,37,,"[""5""]",1,5,1.0,5,True,True
+ddb26d,WORD-2,"План: обчислимо кількість зошитів у ящиках, а потім додамо кількість зошитів на полиці.
+```python
+def solution():
+    boxes = 12
+    notebooks_per_box = 19
+    notebooks_on_shelf = 14
+    total_notebooks = (boxes * notebooks_per_box) + notebooks_on_shelf
+    return total_notebooks
+```",stop,97,,"[""242""]",1,242,1.0,242,True,True
+e87c72,P-PCT,"План: обчислимо 5% від 780 і округлимо результат до цілого числа.
+```python
+def solution():
+    result = Decimal(780) * Decimal(""0.05"")
+    return int(round_half_up(result, -1))
+```",stop,68,,"[""40""]",1,40,1.0,39,False,False
+8e447d,F-REDUCE,"План: знайдемо найбільший спільний дільник для чисельника і знаменника, а потім поділимо обидва на цей дільник.
+```python
+from fractions import Fraction
+
+
+def solution():
+    fraction = Fraction(36, 48)
+    fraction.numerator //= 12
+    fraction.denominator //= 12
+    return fraction.numerator
+```",stop,90,AttributeError: property 'numerator' of 'Fraction' object has no setter,[null],1,,0.0,3,False,False
+cda984,WORD-2,"План: обчислимо виручку від продажу квитків для дітей і від продажу квитків для дорослих, а потім додамо ці суми.
+```python
+def solution():
+    child_revenue = 8 * 21
+    adult_revenue = 11 * 40
+    return child_revenue + adult_revenue
+```",stop,81,,"[""608""]",1,608,1.0,608,True,True
+5bd50c,P-PCT,"План: знайдемо, скільки кілометрів становить 1% маршруту, а потім помножимо на 100.
+```python
+def solution():
+    percent_1 = 585 / 0.75
+    return int(percent_1)
+```",stop,69,,"[""780""]",1,780,1.0,780,True,True
+dcb370,EQ-ADD-SUB,"План: віднімемо 234 від обох частин рівняння.
+```python
+def solution():
+    return 535 - 234
+```",stop,41,,"[""301""]",1,301,1.0,301,True,True
+731258,AVG,"План: додамо всі числа, а потім поділимо суму на кількість чисел.
+```python
+def solution():
+    sum_numbers = 48 + 47 + 56 + 53
+    count_numbers = 4
+    return int(sum_numbers / count_numbers)
+```",stop,71,,"[""51""]",1,51,1.0,51,True,True
+91c41c,N-LCM,"План: знайдемо добуток чисел і ділення на їх найбільший спільний дільник.
+```python
+from fractions import Fraction
+
+
+def solution():
+    return Fraction(10 * 4, math.gcd(10, 4))
+```",stop,60,,"[""20""]",1,20,1.0,20,True,True
+bd0b9c,N-GCD,"План: використаємо алгоритм Евкліда для знаходження найбільшого спільного дільника.
+```python
+from fractions import Fraction
+
+
+def solution():
+    a = 60
+    b = 72
+    while(b):
+        a, b = b, a % b
+    return Fraction(a, 1)
+```",stop,78,,"[""12""]",1,12,1.0,12,True,True
+581dc2,U-TIME,"План: переведемо хвилини в секунди, а потім додамо секунди.
+```python
+def solution():
+    minutes = 11
+    seconds = 13
+    total_seconds = minutes * 60 + seconds
+    return total_seconds
+```",stop,63,,"[""673""]",1,673,1.0,673,True,True
+001ddf,F-REDUCE,"План: знайдемо найбільший спільний дільник (НСД) для 64 та 80, а потім поділимо обидва числа на НСД.
+```python
+from fractions import Fraction
+
+
+def solution():
+    fraction = Fraction(64, 80)
+    gcd = fraction.gcd(Fraction(1))
+    return int(fraction / gcd)
+```",stop,90,AttributeError: 'Fraction' object has no attribute 'gcd',[null],1,,0.0,16,False,False
+d371a2,N-ROUND,"План: округлимо число до сотень за шкільним правилом.
+```python
+def solution():
+    return round_half_up(737, -2)
+```",stop,42,,"[""700""]",1,700,1.0,700,True,True
+2db505,MOTION,"План: обчислимо час, поділивши відстань на швидкість.
+```python
+def solution():
+    distance = 132
+    speed = 33
+    return int(distance / speed)
+```",stop,51,,"[""4""]",1,4,1.0,4,True,True
+892e3a,D-SUB,"План: віднімемо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""26.73"") - Decimal(""8.9"")
+```",stop,47,,"[""17.83""]",1,17.83,1.0,17.83,True,True
+1ebdef,WORD-1,"План: додамо кількість листівок у двох залах.
+```python
+def solution():
+    return 581 + 92
+```",stop,35,,"[""673""]",1,673,1.0,673,True,True
+11c1b8,F-MIXED,"План: поділимо 67 на 9, знайдемо частку та залишок. Дробова частина буде рівна залишку.
+```python
+from fractions import Fraction
+
+def solution():
+    division_result = Decimal(67) / Decimal(9)
+    integer_part = int(division_result)
+    fractional_part = division_result - integer_part
+    return Fraction(integer_part, fractional_part)
+```",stop,104,TypeError: both arguments should be Rational instances,[null],1,,0.0,4/9,False,False
+498893,N-ADD-MULTI,"План: додамо числа стовпчиком.
+```python
+def solution():
+    return 464 + 299
+```",stop,33,,"[""763""]",1,763,1.0,763,True,True
+57f36c,N-ORDER,"План: спочатку виконуємо множення, а потім додавання.
+```python
+def solution():
+    return 65 + (7 * 9)
+```",stop,39,,"[""128""]",1,128,1.0,128,True,True
+5abfb8,WORD-2,"План: спочатку знайдемо загальний об'єм соку, а потім розділимо його на кількість бідонів.
+```python
+def solution():
+    total_volume = Decimal(""58"") + Decimal(""110"")
+    return total_volume / Decimal(""12"")
+```",stop,68,,"[""14""]",1,14,1.0,14,True,True
+19ba38,AVG,"План: обчислимо суму температур і поділимо її на кількість днів.
+```python
+from decimal import Decimal
+
+
+def solution():
+    temperatures = [Decimal(""25""), Decimal(""29""), Decimal(""18"")]
+    total_temperature = sum(temperatures)
+    number_of_days = len(temperatures)
+    average_temperature = total_temperature / number_of_days
+    return int(average_temperature)
+```",stop,102,,"[""24""]",1,24,1.0,24,True,True
+6504eb,N-DIVTEST,"План: перевіримо кожне число на ділимість на 9. Якщо сума цифр числа ділиться на 9, то і саме число ділиться на 9.
+```python
+def solution():
+    numbers = [844, 361, 144, 347, 118, 549, 423, 156]
+    count = 0
+    for number in numbers:
+        if sum(int(digit) for digit in str(number)) % 9 == 0:
+            count += 1
+    return count
+```",stop,142,,"[""3""]",1,3,1.0,3,True,True
+6d5916,MOTION,"План: обчислимо швидкість, поділивши відстань на час.
+```python
+def solution():
+    distance = 90
+    time = 6
+    speed = distance / time
+    return int(speed)
+```",stop,54,,"[""15""]",1,15,1.0,15,True,True
+fb59ac,N-DIVTEST,"План: перевіримо кожне число на ділимість на 9. Якщо залишок від ділення на 9 дорівнює 0, то число ділиться на 9.
+```python
+def solution():
+    numbers = [810, 113, 678, 263, 335, 866, 448, 124]
+    count = 0
+    for number in numbers:
+        if number % 9 == 0:
+            count += 1
+    return count
+```",stop,132,,"[""1""]",1,1,1.0,1,True,True
+ebec98,AVG,"План: обчислимо середнє арифметичне температур, використовуючи Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    temperatures = [Decimal(""29""), Decimal(""23""), Decimal(""20"")]
+    return (Decimal(""29"") + Decimal(""23"") + Decimal(""20"")) / Decimal(""3"")
+```",stop,79,,"[""24""]",1,24,1.0,24,True,True
+33574a,D-MUL10,"План: помножимо число 3,711 на 1000.
+```python
+def solution():
+    return 3.711 * Decimal(1000)
+```",stop,48,TypeError: unsupported operand type(s) for *: 'float' and 'decimal.Decimal',[null],1,,0.0,3711,False,False
+89c90c,N-DIVTEST,"План: перевіримо кожне число на ділимість на 10. Число ділиться на 10, якщо його остання цифра дорівнює 0.
+```python
+def solution():
+    count = 0
+    numbers = [910, 855, 536, 940, 813, 263, 894, 220]
+    for number in numbers:
+        if number % 10 == 0:
+            count += 1
+    return count
+```",stop,132,,"[""3""]",1,3,1.0,3,True,True
+265c28,N-ADD-MULTI,"План: додамо числа стовпчиком.
+```python
+def solution():
+    return 585
+```",stop,28,,"[""585""]",1,585,1.0,585,True,True
+e7a82c,N-SUB-MULTI,"План: виконаємо віднімання чисел стовпчиком.
+```python
+def solution():
+    return 246
+```",stop,31,,"[""246""]",1,246,1.0,246,True,True
+e900b4,G-VOL,"План: обчислимо висоту, використовуючи формулу об'єму прямокутного паралелепіпеда: об'єм = площа основи * висота.
+```python
+def solution():
+    volume = 80
+    base_area = 8
+    height = volume / base_area
+    return int(height)
+```",stop,80,,"[""10""]",1,10,1.0,10,True,True
+c15478,EQ-MUL,"План: виразимо x через 3, а потім знайдемо ціле число.
+```python
+def solution():
+    x = 57 / 3
+    return int(x)
+```",stop,48,,"[""19""]",1,19,1.0,19,True,True
+275e1a,N-MUL-MULTI,"План: виконаємо множення 57 на 14, використовуючи стандартний алгоритм множення.
+```python
+def solution():
+    return 57 * 14
+```",stop,45,,"[""798""]",1,798,1.0,798,True,True
+ce2eda,P-PCT,"План: обчислимо 40% від 760 грн.
+```python
+def solution():
+    price = Decimal(""760"")
+    discount_percentage = Decimal(""40"") / 100
+    discount_amount = price * discount_percentage
+    return int(round_half_up(discount_amount, -2))
+```",stop,82,,"[""300""]",1,300,1.0,304,False,False
+ce810e,MOTION,"План: обчислимо час, поділивши відстань на швидкість.
+```python
+def solution():
+    distance = Decimal(""468"")
+    speed = Decimal(""52"")
+    return distance / speed
+```",stop,52,,"[""9""]",1,9,1.0,9,True,True
+5ff31b,U-MASS,"План: переведемо тонни в центнери. 1 тонна = 100 центнерів.
+```python
+def solution():
+    tons = 16
+    cents = 3
+    total_cents = tons * 100 + cents
+    return total_cents
+```",stop,69,,"[""1603""]",1,1603,1.0,163,False,False
+4c180e,AVG,"План: обчислимо суму об’ємів води у всіх відрах, а потім поділимо на кількість відрах.
+```python
+from fractions import Fraction
+
+
+def solution():
+    total_volume = Decimal(""19"") + Decimal(""20"") + Decimal(""12"") + Decimal(""13"")
+    num_bottles = Decimal(""4"")
+    average_volume = total_volume / num_bottles
+    return int(average_volume)
+```",stop,106,,"[""16""]",1,16,1.0,16,True,True
+c27f36,U-TIME,"План: поділимо кількість секунд на 60, щоб отримати кількість хвилин.
+```python
+def solution():
+    seconds = 480
+    minutes = seconds / 60
+    return int(minutes)
+```",stop,54,,"[""8""]",1,8,1.0,8,True,True
+c32fb1,WORD-2,"План: спочатку знайдемо загальну кількість стільців у залі, а потім віднімемо кількість вільних стільців.
+```python
+def solution():
+    total_chairs = 12 * 16
+    occupied_chairs = total_chairs - 64
+    return occupied_chairs
+```",stop,74,,"[""128""]",1,128,1.0,128,True,True
+6c4e7f,WORD-1,"План: помножимо ціну одного зошита на кількість зошитів.
+```python
+def solution():
+    return 58 * 9
+```",stop,38,,"[""522""]",1,522,1.0,522,True,True
+074668,N-DIV-MULTI,"План: виконаємо ділення 48012 на 6.
+```python
+def solution():
+    return 48012 // 6
+```",stop,39,,"[""8002""]",1,8002,1.0,8002,True,True
+cda69a,U-LEN,"План: поділимо метри на 1000, щоб отримати кілометри.
+```python
+def solution():
+    return 59000 / 1000
+```",stop,47,,"[""59""]",1,59,1.0,59,True,True
+4d2ecb,N-DIV-MULTI,"План: виконаємо ділення 16584 на 8.
+```python
+def solution():
+    return 16584 / 8
+```",stop,39,,"[""2073""]",1,2073,1.0,2073,True,True
+b14358,N-ORDER,"План: спочатку виконуємо множення, а потім додавання.
+```python
+def solution():
+    return 88 - 8 * 9
+```",stop,38,,"[""16""]",1,16,1.0,16,True,True
+604574,WORD-1,"План: поділимо кількість яблук на кількість кошиків.
+```python
+def solution():
+    return 90 // 6
+```",stop,35,,"[""15""]",1,15,1.0,15,True,True
+217899,MOTION,"План: обчислимо відстань, яку пройшов кожен пішохід за 7 хвилин, а потім додамо ці відстані, щоб знайти загальну початкову відстань.
+```python
+def solution():
+    speed1 = 87
+    speed2 = 68
+    time = 7
+    distance1 = speed1 * time
+    distance2 = speed2 * time
+    return distance1 + distance2
+```",stop,99,,"[""1085""]",1,1085,1.0,1085,True,True
+983bab,N-DIVREM,"План: обчислимо частку та остачу від ділення 63 на 6.
+```python
+def solution():
+    return 63 % 6
+```",stop,40,,"[""3""]",1,3,1.0,3,True,True
+1dd608,N-LCM,"План: обчислимо НСК чисел 30 і 35.
+```python
+from fractions import Fraction
+
+
+def solution():
+    return Fraction(30 * 35, math.gcd(30, 35))
+```",stop,56,,"[""210""]",1,210,1.0,210,True,True
+cf02f1,G-PERIM,"План: знайдемо довжину сторони квадрата, використовуючи формулу периметра квадрата: P = 4 * a, де a - довжина сторони.
+```python
+def solution():
+    perimeter = 72
+    side = perimeter / 4
+    return int(side)
+```",stop,72,,"[""18""]",1,18,1.0,18,True,True
+ac70e2,U-TIME,"План: помножимо хвилини на 60, щоб отримати секунди.
+```python
+def solution():
+    minutes = 23
+    seconds = minutes * 60
+    return seconds
+```",stop,51,,"[""1380""]",1,1380,1.0,1380,True,True
+177ecd,EQ-ADD-SUB,"План: щоб знайти x, віднімемо 289 від обох боків рівняння.
+```python
+def solution():
+    return 459 - 289
+```",stop,46,,"[""170""]",1,170,1.0,170,True,True
+2f0f52,D-MUL10,"План: помножимо число на 10, перемістивши десяткову кому на одну позицію вправо.
+```python
+def solution():
+    return 34.57 * 10
+```",stop,51,,"[""345.7""]",1,345.7,1.0,345.7,True,True
+b3eff5,P-PCT,"План: обчислимо 20% від 795 грн, а потім округлимо результат до цілого числа.
+```python
+def solution():
+    price = Decimal(""795"")
+    discount = price * Decimal(""0.20"")
+    return int(round_half_up(discount, -2))
+```",stop,77,,"[""200""]",1,200,1.0,159,False,False
+2585b4,WORD-1,"План: віднімемо об'єм другої цистерни від об'єму першої.
+```python
+def solution():
+    return 450 - 114
+```",stop,45,,"[""336""]",1,336,1.0,336,True,True
+c1bad5,D-SUB,"План: віднімемо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""27.94"") - Decimal(""23.9"")
+```",stop,48,,"[""4.04""]",1,4.04,1.0,4.04,True,True
+01c8cc,EQ-MUL,"План: знайдемо x, поділивши обидві частини рівняння на 2.
+```python
+def solution():
+    x = 22 / 2
+    return int(x)
+```",stop,48,,"[""11""]",1,11,1.0,11,True,True
+a59ec3,N-GCD,"План: використаємо алгоритм Евкліда для знаходження найбільшого спільного дільника.
+```python
+from fractions import Fraction
+
+
+def solution():
+    a = 30
+    b = 36
+    while(b):
+        a, b = b, a % b
+    return Fraction(a, 1)
+```",stop,78,,"[""6""]",1,6,1.0,6,True,True
+96a093,F-REDUCE,"План: знайдемо найбільший спільний дільник для чисельника і знаменника, а потім поділимо обидва на цей дільник.
+```python
+from fractions import Fraction
+
+
+def solution():
+    fraction = Fraction(24, 132)
+    fraction.numerator //= 2
+    fraction.denominator //= 2
+    fraction.numerator //= 2
+    fraction.denominator //= 2
+    return fraction.numerator
+```",stop,107,AttributeError: property 'numerator' of 'Fraction' object has no setter,[null],1,,0.0,2,False,False
+fee2e7,MOTION,"План: обчислимо швидкість, поділивши відстань на час.
+```python
+def solution():
+    distance = 112
+    time = 4
+    speed = distance / time
+    return int(speed)
+```",stop,55,,"[""28""]",1,28,1.0,28,True,True
+719f9c,N-DIVTEST,"План: перевіримо кожне число на ділимість на 5. Якщо число ділиться на 5, то остача від ділення на 5 дорівнює 0.
+```python
+def solution():
+    numbers = [310, 845, 490, 498, 890, 374, 493, 803]
+    count = 0
+    for number in numbers:
+        if number % 5 == 0:
+            count += 1
+    return count
+```",stop,132,,"[""4""]",1,4,1.0,4,True,True
+0d15bb,N-ROUND,"План: округлимо число до сотень за шкільним правилом.
+```python
+def solution():
+    return round_half_up(858839, -2)
+```",stop,45,,"[""858800""]",1,858800,1.0,858800,True,True
+1447cc,EQ-ADD-SUB,"План: щоб знайти x, віднімемо 76 з обох боків рівняння.
+```python
+def solution():
+    return 369 - 76
+```",stop,44,,"[""293""]",1,293,1.0,293,True,True
+8101b2,D-MUL10,"План: помножимо число на 1000, що еквівалентно додаванню нуля в кінці числа.
+```python
+def solution():
+    return 58.22 * 1000
+```",stop,54,,"[""58220""]",1,58220,1.0,58220,True,True
+6cb34e,N-GCD,"План: використаємо алгоритм Евкліда для знаходження найбільшого спільного дільника.
+```python
+from fractions import Fraction
+
+
+def solution():
+    a = 32
+    b = 48
+    while(b):
+        a, b = b, a % b
+    return Fraction(a, 1)
+```",stop,78,,"[""16""]",1,16,1.0,16,True,True
+a6d83e,U-MASS,"План: помножимо кілограми на 1000, щоб отримати грами.
+```python
+def solution():
+    return 38 * 1000
+```",stop,46,,"[""38000""]",1,38000,1.0,38000,True,True
+b3800e,EQ-ADD-SUB,"План: віднімемо 11 від обох частин рівняння, щоб знайти значення x.
+```python
+def solution():
+    return 177 - 11
+```",stop,45,,"[""166""]",1,166,1.0,166,True,True
+4e0e88,N-SUB-MULTI,"План: виконаємо віднімання чисел стовпчиком.
+```python
+def solution():
+    return 524
+```",stop,31,,"[""524""]",1,524,1.0,524,True,True
+f7eb0f,D-SUB,"План: віднімемо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""7.27"") - Decimal(""1.1"")
+```",stop,46,,"[""6.17""]",1,6.17,1.0,6.17,True,True
+13737a,N-ROUND,"План: округлимо число до десятків, звертаючи увагу на цифру одиниць.
+```python
+def solution():
+    return round_half_up(724143, -1)
+```",stop,51,,"[""724140""]",1,724140,1.0,724140,True,True
+19eb63,F-MIXED,"План: ділимо 104 на 9, щоб знайти цілу частину, а залишок - знаменник для дробу.
+```python
+from fractions import Fraction
+
+
+def solution():
+    return Fraction(104 // 9, 9)
+```",stop,63,,"[""11/9""]",1,11/9,1.0,11,False,False
+733c66,D-ADD,"План: додамо два десяткові дроби, використовуючи Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""5.9"") + Decimal(""9.8"")
+```",stop,48,,"[""15.7""]",1,15.7,1.0,15.7,True,True
+6a24b2,N-ORDER,"План: спочатку виконуємо множення, а потім додавання.
+```python
+def solution():
+    return 126 - (12 * 7)
+```",stop,41,,"[""42""]",1,42,1.0,42,True,True
+60f823,G-PERIM,"План: знайдемо довжину сторони квадрата, використовуючи формулу периметра квадрата: P = 4 * a, де a - довжина сторони.
+```python
+def solution():
+    perimeter = 240
+    side = perimeter / 4
+    return int(side)
+```",stop,73,,"[""60""]",1,60,1.0,60,True,True
+d1e290,N-MUL-MULTI,"План: виконаємо множення за допомогою стандартного алгоритму.
+```python
+def solution():
+    return 70 * 29
+```",stop,34,,"[""2030""]",1,2030,1.0,2030,True,True
+42c79c,N-SUB-MULTI,"План: виконаємо віднімання чисел стовпчиком.
+```python
+def solution():
+    return 24
+```",stop,30,,"[""24""]",1,24,1.0,24,True,True
+160f52,G-VOL,"План: об'єм куба обчислюється за формулою V = a³, де a - довжина ребра.
+```python
+def solution():
+    a = 11
+    return a**3
+```",stop,51,,"[""1331""]",1,1331,1.0,1331,True,True
+dd8c2c,D-SUB,"План: віднімемо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""11.39"") - Decimal(""6.3"")
+```",stop,47,,"[""5.09""]",1,5.09,1.0,5.09,True,True
+fc6d06,D-MUL10,"План: поділимо 96,32 на 100.
+```python
+from decimal import Decimal
+
+def solution():
+    num = Decimal(""96.32"")
+    return num / Decimal(""100"")
+```",stop,56,,"[""0.9632""]",1,0.9632,1.0,0.9632,True,True
+f85e9b,N-MUL-MULTI,"План: виконаємо множення 468 на 64.
+```python
+def solution():
+    return 468 * 64
+```",stop,37,,"[""29952""]",1,29952,1.0,29952,True,True
+67117c,WORD-1,"План: додамо кількість книжок на двох полицях.
+```python
+def solution():
+    return 156 + 702
+```",stop,36,,"[""858""]",1,858,1.0,858,True,True
+056b1e,MOTION,"План: обчислимо відстань, використовуючи формулу: відстань = швидкість * час.
+```python
+def solution():
+    speed = 5
+    time = 18
+    distance = speed * time
+    return int(distance)
+```",stop,60,,"[""90""]",1,90,1.0,90,True,True
+d0e304,D-MUL10,"План: поділимо 25,34 на 1000.
+```python
+from decimal import Decimal
+
+def solution():
+    num = Decimal(""25.34"")
+    return num / Decimal(""1000"")
+```",stop,58,,"[""0.02534""]",1,0.02534,1.0,0.02534,True,True
+1b37ca,N-SUB-MULTI,"План: виконаємо віднімання стовпчиком.
+```python
+def solution():
+    return 606
+```",stop,30,,"[""606""]",1,606,1.0,606,True,True
+a1db67,F-REDUCE,"План: знайдемо найбільший спільний дільник (НСД) для 60 і 75, а потім поділимо обидва числа на НСД.
+```python
+from fractions import Fraction
+
+
+def solution():
+    num = 60
+    den = 75
+    common_divisor = Fraction(1, gcd(num, den)).numerator
+    return int(num / common_divisor)
+
+def gcd(a, b):
+    while(b):
+        a, b = b, a % b
+    return a
+```",stop,127,,"[""60""]",1,60,1.0,15,False,False
+8380a1,N-ORDER,"План: спочатку виконуємо множення, а потім віднімання.
+```python
+def solution():
+    return 85 - 16 * 3
+```",stop,40,,"[""37""]",1,37,1.0,37,True,True
+162b1b,N-GCD,"План: використаємо алгоритм Евкліда для знаходження найбільшого спільного дільника.
+```python
+from fractions import Fraction
+
+
+def solution():
+    a = 84
+    b = 98
+    while(b):
+        a, b = b, a % b
+    return a
+```",stop,72,,"[""14""]",1,14,1.0,14,True,True
+b2ef16,U-LEN,"План: переведемо метри в сантиметри, а потім додамо сантиметри.
+```python
+def solution():
+    meters = 16
+    centimeters = 5
+    total_centimeters = meters * 100 + centimeters
+    return total_centimeters
+```",stop,65,,"[""1605""]",1,1605,1.0,1605,True,True
+30f140,P-PCT,"План: обчислимо 20% від 150 км.
+```python
+def solution():
+    distance = Decimal(""150"") * Decimal(""0.20"")
+    return int(distance)
+```",stop,52,,"[""30""]",1,30,1.0,30,True,True
+4e99b5,U-TIME,"План: перетворимо хвилини в секунди, використовуючи відому кількість секунд в хвилині.
+```python
+def solution():
+    minutes = 20
+    seconds_per_minute = 60
+    return minutes * seconds_per_minute
+```",stop,63,,"[""1200""]",1,1200,1.0,1200,True,True
+4a2052,N-SUB-MULTI,"План: виконаємо віднімання стовпчиком.
+```python
+def solution():
+    return 692
+```",stop,30,,"[""692""]",1,692,1.0,592,False,False
+90f2e2,U-MASS,"План: переведемо центнери в тонни, використовуючи відому пропорцію.
+```python
+def solution():
+    return 50 / 100
+```",stop,42,,"[""0.5""]",1,0.5,1.0,5,False,False
+446e48,N-ROUND,"План: округлимо число до тисяч за шкільним правилом.
+```python
+def solution():
+    return round_half_up(1582, -3)
+```",stop,44,,"[""2000""]",1,2000,1.0,2000,True,True
+01efc2,D-SUB,"План: віднімемо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""16.64"") - Decimal(""6.1"")
+```",stop,47,,"[""10.54""]",1,10.54,1.0,10.54,True,True
+4f5d61,D-MUL10,"План: поділимо 626 на 1000.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""626"") / Decimal(""1000"")
+```",stop,49,,"[""0.626""]",1,0.626,1.0,313/500,False,True
+88e682,N-ROUND,"План: округлимо число до сотень за шкільним правилом.
+```python
+def solution():
+    return round_half_up(37690, -2)
+```",stop,44,,"[""37700""]",1,37700,1.0,37700,True,True
+964326,G-PERIM,"План: знайдемо довжину сторони квадрата, використовуючи формулу периметра квадрата: P = 4 * a, де a - довжина сторони.
+```python
+def solution():
+    perimeter = 48
+    side = perimeter / 4
+    return int(side)
+```",stop,72,,"[""12""]",1,12,1.0,12,True,True
+1f262a,EQ-ADD-SUB,"План: віднімемо 366 від обох частин рівняння, щоб знайти значення x.
+```python
+def solution():
+    return 602 - 366
+```",stop,47,,"[""236""]",1,236,1.0,236,True,True
+108175,U-MASS,"План: поділимо кілограми на 1000, щоб отримати тонни.
+```python
+def solution():
+    return 3000 / 1000
+```",stop,47,,"[""3""]",1,3,1.0,3,True,True
+edf178,U-MASS,"План: перетвори кілограми в грами, а потім додамо грами.
+```python
+def solution():
+    kilograms = 3
+    grams = 442
+    total_grams = kilograms * 1000 + grams
+    return total_grams
+```",stop,66,,"[""3442""]",1,3442,1.0,3442,True,True
+bf71ca,N-DIVREM,"План: обчислимо частку від ділення 79 на 11.
+```python
+def solution():
+    return 79 // 11
+```",stop,39,,"[""7""]",1,7,1.0,7,True,True
+8aaaf2,N-DIVREM,"План: обчислимо остачу від ділення 65 на 3.
+```python
+def solution():
+    return 65 % 3
+```",stop,37,,"[""2""]",1,2,1.0,2,True,True
+263ef4,N-GCD,"План: використаємо алгоритм Евкліда для знаходження найбільшого спільного дільника.
+```python
+from fractions import Fraction
+
+
+def solution():
+    a = 72
+    b = 40
+    while(b):
+        a, b = b, a % b
+    return Fraction(a, 1)
+```",stop,78,,"[""8""]",1,8,1.0,8,True,True
+44c5dd,N-ORDER,"План: спочатку виконуємо множення, а потім віднімання.
+```python
+def solution():
+    return 72 - 8 * 5
+```",stop,39,,"[""32""]",1,32,1.0,32,True,True
+c6c8cf,WORD-2,"План: обчислимо загальну довжину відрізаної стрічки, а потім віднімемо її від початкової довжини.
+```python
+def solution():
+    total_cut = 118 + 61
+    remaining = 208 - total_cut
+    return remaining
+```",stop,74,,"[""29""]",1,29,1.0,29,True,True
+47d0f6,G-VOL,"План: обчислимо висоту, використовуючи формулу об'єму паралелепіпеда: об'єм = площа основи * висота.
+```python
+def solution():
+    volume = 800
+    base_area = 80
+    height = volume / base_area
+    return int(height)
+```",stop,79,,"[""10""]",1,10,1.0,10,True,True
+5a091f,N-SUB-MULTI,"План: виконаємо віднімання чисел стовпчиком.
+```python
+def solution():
+    return 112
+```",stop,31,,"[""112""]",1,112,1.0,112,True,True
+02df98,P-PCT,"План: обчислимо 75% від 588 грн.
+```python
+def solution():
+    price = Decimal(""588"")
+    discount_percentage = Decimal(""0.75"")
+    discount_amount = price * discount_percentage
+    return int(discount_amount)
+```",stop,70,,"[""441""]",1,441,1.0,441,True,True
+c4568a,G-VOL,"План: об'єм куба обчислюється за формулою V = a³, де a - довжина ребра.
+```python
+def solution():
+    a = 10
+    return a**3
+```",stop,51,,"[""1000""]",1,1000,1.0,1000,True,True
+782afe,N-ADD-MULTI,"План: додамо числа стовпчиком.
+```python
+def solution():
+    return 757
+```",stop,28,,"[""757""]",1,757,1.0,757,True,True
+aeb41a,F-REDUCE,"План: знайдемо найбільший спільний дільник (НСД) для 6 та 18 і поділимо обидва числа на НСД.
+```python
+from fractions import Fraction
+
+
+def solution():
+    return Fraction(6, 18).numerator // gcd(6, 18)
+
+def gcd(a, b):
+    while(b):
+        a, b = b, a % b
+    return a
+```",stop,103,,"[""0""]",1,0,1.0,6,False,False
+802ed0,P-PCT,"План: знайдемо повну довжину маршруту, використовуючи відомий відсоток і повну довжину.
+```python
+def solution():
+    return 130 / 0.25
+```",stop,52,,"[""520""]",1,520,1.0,520,True,True
+664aaf,U-TIME,"План: поділимо кількість секунд на 60, щоб отримати кількість хвилин.
+```python
+def solution():
+    seconds = 1800
+    minutes = seconds / 60
+    return int(minutes)
+```",stop,55,,"[""30""]",1,30,1.0,30,True,True
+791572,D-ADD,"План: додамо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""5.8"") + Decimal(""5.2"")
+```",stop,43,,"[""11""]",1,11,1.0,11,True,True
+4ec0a9,N-ADD-MULTI,"План: додамо числа стовпчиком, враховуючи кожну розрядність.
+```python
+def solution():
+    return 829 + 693
+```",stop,44,,"[""1522""]",1,1522,1.0,1522,True,True
+d09fe2,N-ORDER,"План: спочатку виконуємо множення, а потім додавання.
+```python
+def solution():
+    return 113 - 17 * 5
+```",stop,40,,"[""28""]",1,28,1.0,28,True,True
+e9e646,D-SUB,"План: віднімемо два десяткових дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""18.62"") - Decimal(""7.4"")
+```",stop,47,,"[""11.22""]",1,11.22,1.0,11.22,True,True
+848320,U-LEN,"План: помножимо дюметри на 10, щоб перевести їх у метри.
+```python
+def solution():
+    return 320 * 10
+```",stop,44,,"[""3200""]",1,3200,1.0,32,False,False
+845074,D-ADD,"План: додамо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""8.9"") + Decimal(""2.1"")
+```",stop,43,,"[""11""]",1,11,1.0,11,True,True
+864889,U-MASS,"План: переведемо тонни в центнери.
+```python
+def solution():
+    tons = 4
+    cents = 1
+    return tons * 100 + cents
+```",stop,46,,"[""401""]",1,401,1.0,41,False,False
+fa0d5d,D-MUL10,"План: поділимо 103 на 100.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""103"") / Decimal(""100"")
+```",stop,47,,"[""1.03""]",1,1.03,1.0,103/100,False,True
+ce0b85,AVG,"План: обчислимо суму об’ємів води у всіх відрах, а потім поділимо на кількість відрах.
+```python
+from fractions import Fraction
+
+
+def solution():
+    total_volume = Fraction(17, 1) + Fraction(18, 1) + Fraction(4, 1)
+    return int(total_volume.numerator / total_volume.denominator)
+```",stop,91,,"[""39""]",1,39,1.0,13,False,False
+c39805,WORD-2,"План: обчислимо відстань, яку вони пройшли в перший день, а потім відстань, яку вони пройшли в другий день, і додамо ці відстані.
+```python
+def solution():
+    distance_day1 = 2 * 3
+    distance_day2 = 2 * 3
+    return distance_day1 + distance_day2
+```",stop,84,,"[""12""]",1,12,1.0,12,True,True
+037ed9,G-VOL,"План: обчислимо висоту, поділивши об'єм на площу основи.
+```python
+def solution():
+    return 96 / 16
+```",stop,41,,"[""6""]",1,6,1.0,6,True,True
+d54355,U-MASS,"План: переведемо тонни в центнери, знаючи, що 1 тонна = 100 центнерів.
+```python
+def solution():
+    tons = 39
+    centners_per_ton = 100
+    return tons * centners_per_ton
+```",stop,71,,"[""3900""]",1,3900,1.0,390,False,False
+dc6a5a,WORD-2,"План: обчислимо загальну довжину відрізаної стрічки, а потім віднімемо її від початкової довжини.
+```python
+def solution():
+    total_cut = 174 + 299
+    remaining = 894 - total_cut
+    return remaining
+```",stop,75,,"[""421""]",1,421,1.0,421,True,True
+f655f7,U-LEN,"План: помножимо дюйма на 10, щоб перевести дюйма в сантиметри.
+```python
+def solution():
+    return 36 * 10
+```",stop,45,,"[""360""]",1,360,1.0,360,True,True
+4b5c1a,N-ADD-MULTI,"План: додамо числа стовпчиком.
+```python
+def solution():
+    return 951
+```",stop,28,,"[""951""]",1,951,1.0,951,True,True
+ab87eb,U-LEN,"План: переведемо дюймами в сантиметри, використовуючи відомий перехід 1 дм = 10 см.
+```python
+def solution():
+    dm = 3
+    cm = 2
+    total_cm = (dm * 10) + cm
+    return total_cm
+```",stop,74,,"[""32""]",1,32,1.0,32,True,True
+ce1fd3,N-ADD-MULTI,"План: додамо числа стовпчиком.
+```python
+def solution():
+    return 864
+```",stop,28,,"[""864""]",1,864,1.0,864,True,True
+0dea93,N-LCM,"План: знайдемо найбільший спільний дільник (НСД) чисел 24 і 30, а потім використаємо формулу: НСК(a, b) = (a * b) / НСД(a, b).
+```python
+from fractions import Fraction
+
+
+def solution():
+    gcd = Fraction(24, 30).gcd()
+    return (24 * 30) // gcd
+```",stop,100,AttributeError: 'Fraction' object has no attribute 'gcd',[null],1,,0.0,120,False,False
+723d82,D-MUL10,"План: помножимо число 2,521 на 1000.
+```python
+def solution():
+    return 2.521 * Decimal(1000)
+```",stop,48,TypeError: unsupported operand type(s) for *: 'float' and 'decimal.Decimal',[null],1,,0.0,2521,False,False
+706478,U-LEN,"План: помножимо міліметри на 10/100, щоб отримати сантиметри.
+```python
+def solution():
+    millimeters = 290
+    centimeters = millimeters * (10 / 100)
+    return int(centimeters)
+```",stop,67,,"[""29""]",1,29,1.0,29,True,True
+0b62fb,N-ORDER,"План: спочатку виконуємо множення, а потім додавання.
+```python
+def solution():
+    return 41 + (19 * 8)
+```",stop,40,,"[""193""]",1,193,1.0,193,True,True
+5d4458,F-REDUCE,"План: знайдемо найбільший спільний дільник для чисельника і знаменника, а потім поділимо обидва на цей дільник.
+```python
+from fractions import Fraction
+
+
+def solution():
+    fraction = Fraction(100, 120)
+    fraction.numerator //= gcd(fraction.numerator, fraction.denominator)
+    fraction.denominator //= gcd(fraction.numerator, fraction.denominator)
+    return fraction.denominator
+
+def gcd(a, b):
+    while(b):
+        a, b = b, a % b
+    return a
+```",stop,135,AttributeError: property 'numerator' of 'Fraction' object has no setter,[null],1,,0.0,6,False,False
+abbbcf,N-DIVREM,"План: обчислимо частку та остачу від ділення 96 на 5.
+```python
+def solution():
+    return 96 % 5
+```",stop,40,,"[""1""]",1,1,1.0,1,True,True
+1c3e16,N-GCD,"План: використаємо алгоритм Евкліда для знаходження найбільшого спільного дільника.
+```python
+from fractions import Fraction
+
+
+def solution():
+    a = 48
+    b = 112
+    while(b):
+        a, b = b, a % b
+    return Fraction(a, 1)
+```",stop,79,,"[""16""]",1,16,1.0,16,True,True
+202cb1,N-MUL-MULTI,"План: виконаємо множення 75 на 23.
+```python
+def solution():
+    return 75 * 23
+```",stop,35,,"[""1725""]",1,1725,1.0,1725,True,True
+b46ef0,D-SUB,"План: віднімемо два десяткових дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""14.96"") - Decimal(""4.9"")
+```",stop,47,,"[""10.06""]",1,10.06,1.0,10.06,True,True
+212751,EQ-MUL,"План: поділимо обидві частини рівняння на 9.
+```python
+def solution():
+    return 207 / 9
+```",stop,36,,"[""23""]",1,23,1.0,23,True,True
+a7d833,N-ADD-MULTI,"План: додамо числа стовпчиком, враховуючи кожну розрядність.
+```python
+def solution():
+    return 1492
+```",stop,40,,"[""1492""]",1,1492,1.0,1492,True,True
+008297,N-DIV-MULTI,"План: виконаємо ділення 34812 на 6.
+```python
+def solution():
+    return 34812 // 6
+```",stop,39,,"[""5802""]",1,5802,1.0,5802,True,True
+dc6225,WORD-1,"План: віднімемо кількість прибраних стільців від початкової кількості.
+```python
+def solution():
+    return 760 - 259
+```",stop,43,,"[""501""]",1,501,1.0,501,True,True
+61dba7,F-MIXED,"План: ділимо 65 на 7, щоб знайти цілу частину, а залишок - знаменник для дробу.
+```python
+from fractions import Fraction
+
+
+def solution():
+    return Fraction(65 // 7, 7)
+```",stop,61,,"[""9/7""]",1,9/7,1.0,9,False,False
+e9af8e,AVG,"План: додамо всі числа, а потім поділимо суму на кількість чисел.
+```python
+def solution():
+    sum_numbers = 49 + 57 + 58 + 48
+    count_numbers = 4
+    return int(sum_numbers / count_numbers)
+```",stop,71,,"[""53""]",1,53,1.0,53,True,True
+21a520,AVG,"План: обчислимо суму температур і поділимо її на кількість днів.
+```python
+def solution():
+    temperatures = [10, 11, 15]
+    return int((sum(temperatures) / len(temperatures)))
+```",stop,61,,"[""12""]",1,12,1.0,12,True,True
+12b8b8,N-DIV-MULTI,"План: виконаємо ділення 54012 на 6.
+```python
+def solution():
+    return 54012 // 6
+```",stop,39,,"[""9002""]",1,9002,1.0,9002,True,True
+048704,EQ-MUL,"План: розв'яжемо рівняння, помноживши обидві частини на 7.
+```python
+def solution():
+    return 7 * 11
+```",stop,43,,"[""77""]",1,77,1.0,77,True,True
+fad0eb,D-SUB,"План: віднімемо два десяткових дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""21.98"") - Decimal(""3.2"")
+```",stop,47,,"[""18.78""]",1,18.78,1.0,18.78,True,True
+fa20e6,F-REDUCE,"План: знайдемо найбільший спільний дільник для чисельника і знаменника, а потім поділимо обидва на цей дільник.
+```python
+from fractions import Fraction
+
+
+def solution():
+    fraction = Fraction(10, 70)
+    fraction.numerator //= 10
+    fraction.denominator //= 10
+    return fraction.denominator
+```",stop,90,AttributeError: property 'numerator' of 'Fraction' object has no setter,[null],1,,0.0,7,False,False
+6d5cf5,U-MASS,"План: переведемо кілограми в грами, а потім додамо грами.
+```python
+def solution():
+    kilograms = 3
+    grams = 31
+    total_grams = kilograms * 1000 + grams
+    return total_grams
+```",stop,66,,"[""3031""]",1,3031,1.0,3031,True,True
+eb436d,F-MIXED,"План: ділимо 149 на 12, щоб знайти цілу частину, а залишок - знаменник для дробу.
+```python
+from fractions import Fraction
+
+
+def solution():
+    return Fraction(149 // 12, 12 % 12)
+```",stop,70,"ZeroDivisionError: Fraction(12, 0)",[null],1,,0.0,12,False,False
+015c1d,N-MUL-MULTI,"План: виконаємо множення за допомогою стандартного алгоритму.
+```python
+def solution():
+    return 85 * 17
+```",stop,34,,"[""1445""]",1,1445,1.0,1445,True,True
+158a59,WORD-2,"План: обчислимо загальну кількість яблук у пакетах, а потім додамо окремі яблука.
+```python
+def solution():
+    total_apples_in_packs = 12 * 4
+    total_apples = total_apples_in_packs + 20
+    return total_apples
+```",stop,76,,"[""68""]",1,68,1.0,68,True,True
+ac92ec,N-DIV-MULTI,"План: виконаємо ділення 612 на 6.
+```python
+def solution():
+    return 612 // 6
+```",stop,35,,"[""102""]",1,102,1.0,102,True,True
+d8ec58,N-DIV-MULTI,"План: виконаємо ділення 44848 на 8.
+```python
+def solution():
+    return 44848 / 8
+```",stop,39,,"[""5606""]",1,5606,1.0,5606,True,True
+a23d39,N-GCD,"План: використаємо алгоритм Евкліда для знаходження найбільшого спільного дільника.
+```python
+from fractions import Fraction
+
+
+def solution():
+    a = 126
+    b = 28
+    while(b):
+        a, b = b, a % b
+    return Fraction(a, 1)
+```",stop,79,,"[""14""]",1,14,1.0,14,True,True
+37864d,D-MUL10,"План: помножимо 1,988 на 1000.
+```python
+def solution():
+    return 1.988 * Decimal(""1000"")
+```",stop,47,TypeError: unsupported operand type(s) for *: 'float' and 'decimal.Decimal',[null],1,,0.0,1988,False,False
+18ad80,WORD-1,"План: віднімемо висоту другої вежі від висоти першої вежі.
+```python
+def solution():
+    return 698 - 91
+```",stop,42,,"[""607""]",1,607,1.0,607,True,True
+4dc1de,N-DIVREM,"План: обчислимо остачу від ділення 169 на 10.
+```python
+def solution():
+    return 169 % 10
+```",stop,41,,"[""9""]",1,9,1.0,9,True,True
+d043a7,WORD-1,"План: віднімемо час другої дороги від часу першої.
+```python
+def solution():
+    return 725 - 54
+```",stop,37,,"[""671""]",1,671,1.0,671,True,True
+f1761a,WORD-2,"План: спочатку обчислимо загальну кількість велосипедів після приїзду, а потім віднімемо кількість велосипедів, які поїхали.
+```python
+def solution():
+    total = 79 + 229
+    total -= 112
+    return total
+```",stop,68,,"[""196""]",1,196,1.0,196,True,True
+d563d5,N-SUB-MULTI,"План: виконаємо віднімання чисел стовпчиком.
+```python
+def solution():
+    return 363
+```",stop,31,,"[""363""]",1,363,1.0,363,True,True
+40b217,AVG,"План: обчислимо суму довжин тіні і поділимо її на кількість вимірювань.
+```python
+def solution():
+    lengths = [20, 23, 16, 17, 29]
+    total_length = sum(lengths)
+    num_measurements = len(lengths)
+    average_length = total_length / num_measurements
+    return int(average_length)
+```",stop,102,,"[""21""]",1,21,1.0,21,True,True
+277b5b,N-DIV-MULTI,"План: виконаємо ділення 42028 на 7.
+```python
+def solution():
+    return 42028 // 7
+```",stop,39,,"[""6004""]",1,6004,1.0,6004,True,True
+f62402,P-PCT,"План: обчислимо 60% від 30, перетворюючи відсоток у десятковий дріб і помноживши на число.
+```python
+def solution():
+    return Decimal(0.6) * Decimal(30)
+```",stop,61,,"[""17.99999999999999933386618522""]",1,17.99999999999999933386618522,1.0,18,False,False
+98286e,EQ-MUL,"План: поділимо обидві частини рівняння на 7.
+```python
+def solution():
+    return 210 / 7
+```",stop,36,,"[""30""]",1,30,1.0,30,True,True
+2f9e09,D-ADD,"План: додамо два десяткові дроби, використовуючи Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""7.5"") + Decimal(""8.6"")
+```",stop,48,,"[""16.1""]",1,16.1,1.0,16.1,True,True
+6e35de,N-DIVTEST,"План: перевіримо, чи ділиться кожне число на 10. Число ділиться на 10, якщо його остання цифра дорівнює 0.
+```python
+def solution():
+    count = 0
+    for num in [193, 380, 784, 805, 261, 778, 470, 319]:
+        if num % 10 == 0:
+            count += 1
+    return count
+```",stop,125,,"[""2""]",1,2,1.0,2,True,True
+53758e,F-REDUCE,"План: знайдемо найбільший спільний дільник для чисельника і знаменника, а потім поділимо обидва на цей дільник.
+```python
+from fractions import Fraction
+
+
+def solution():
+    fraction = Fraction(30, 50)
+    fraction.numerator //= 10
+    return fraction.numerator
+```",stop,80,AttributeError: property 'numerator' of 'Fraction' object has no setter,[null],1,,0.0,3,False,False
+7d7f7f,MOTION,"План: обчислимо швидкість, поділивши відстань на час.
+```python
+def solution():
+    distance = 90
+    time = 3
+    speed = distance / time
+    return int(speed)
+```",stop,54,,"[""30""]",1,30,1.0,30,True,True
+80aad9,F-REDUCE,"План: знайдемо найбільший спільний дільник для чисельника і знаменника, а потім поділимо обидва на цей дільник.
+```python
+from fractions import Fraction
+
+
+def solution():
+    fraction = Fraction(48, 80)
+    fraction.numerator //= 16
+    fraction.denominator //= 16
+    return fraction.denominator
+```",stop,90,AttributeError: property 'numerator' of 'Fraction' object has no setter,[null],1,,0.0,5,False,False
+fbcb36,N-DIVREM,"План: обчислимо частку від ділення 108 на 5.
+```python
+def solution():
+    return 108 // 5
+```",stop,39,,"[""21""]",1,21,1.0,21,True,True
+61b1c6,N-ROUND,"План: округлимо число до тисяч за шкільним правилом.
+```python
+def solution():
+    return round_half_up(622371, -3)
+```",stop,46,,"[""622000""]",1,622000,1.0,622000,True,True
+f714c4,N-MUL-MULTI,"План: виконаємо множення 56 на 86.
+```python
+def solution():
+    return 56 * 86
+```",stop,35,,"[""4816""]",1,4816,1.0,4816,True,True
+63989a,N-SUB-MULTI,"План: виконаємо віднімання чисел стовпчиком.
+```python
+def solution():
+    return 213
+```",stop,31,,"[""213""]",1,213,1.0,213,True,True
+c769ea,N-DIVREM,"План: обчислимо частку від ділення 170 на 6.
+```python
+def solution():
+    return 170 // 6
+```",stop,39,,"[""28""]",1,28,1.0,28,True,True
+744be5,N-POWER,"План: спочатку обчислимо квадрат 17, а потім додамо 37.
+```python
+def solution():
+    return (17**2) + 37
+```",stop,44,,"[""326""]",1,326,1.0,326,True,True
+279e69,D-ADD,"План: додамо два десяткові дроби, використовуючи Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""7.7"") + Decimal(""2.5"")
+```",stop,48,,"[""10.2""]",1,10.2,1.0,10.2,True,True
+b1a117,N-ROUND,"План: округлимо число до сотень за шкільним правилом.
+```python
+def solution():
+    return round_half_up(635, -2)
+```",stop,42,,"[""600""]",1,600,1.0,600,True,True
+4a36b1,U-LEN,"План: переведемо метри в сантиметри, а потім додамо сантиметри.
+```python
+def solution():
+    meters = 15
+    cm = 13
+    total_cm = meters * 100 + cm
+    return total_cm
+```",stop,63,,"[""1513""]",1,1513,1.0,1513,True,True
+7b272a,EQ-MUL,"План: поділимо обидві частини рівняння на 6.
+```python
+def solution():
+    return 192 / 6
+```",stop,36,,"[""32""]",1,32,1.0,32,True,True
+df4a5f,N-GCD,"План: використаємо алгоритм Евкліда для знаходження найбільшого спільного дільника.
+```python
+from fractions import Fraction
+
+
+def solution():
+    a = 112
+    b = 144
+    while(b):
+        a, b = b, a % b
+    return Fraction(a, 1)
+```",stop,80,,"[""16""]",1,16,1.0,16,True,True
+056116,N-DIVREM,"План: обчислимо частку та остачу від ділення 34 на 7.
+```python
+def solution():
+    return 34 % 7
+```",stop,40,,"[""6""]",1,6,1.0,6,True,True
+8957fa,N-DIVTEST,"План: перевіримо кожне число на ділимість на 9, сумуючи цифри числа. Якщо сума цифр ділиться на 9, то і число ділиться на 9.
+```python
+def solution():
+    numbers = [598, 210, 199, 828, 970, 776, 612, 706]
+    count = 0
+    for number in numbers:
+        sum_digits = sum(int(digit) for digit in str(number))
+        if sum_digits % 9 == 0:
+            count += 1
+    return count
+```",stop,156,,"[""2""]",1,2,1.0,2,True,True
+ffe976,N-ADD-MULTI,"План: додамо числа стовпчиком, починаючи з одиниць.
+```python
+def solution():
+    return 565 + 628
+```",stop,39,,"[""1193""]",1,1193,1.0,1193,True,True
+04c641,EQ-MUL,"План: виразимо x через 55 та 5, а потім знайдемо ціле число.
+```python
+def solution():
+    return 55 // 5
+```",stop,44,,"[""11""]",1,11,1.0,11,True,True
+3c46bf,WORD-2,"План: спочатку обчислимо загальну кількість використаної води, а потім віднімемо її від початкової кількості води в баку.
+```python
+def solution():
+    used = 165 + 283
+    remaining = 601 - used
+    return remaining
+```",stop,70,,"[""153""]",1,153,1.0,153,True,True
+82383c,N-DIVTEST,"План: перевіримо кожне число на ділимість на 5. Якщо число ділиться на 5, то остача від ділення на 5 дорівнює 0.
+```python
+def solution():
+    count = 0
+    numbers = [241, 985, 484, 121, 965, 231, 523, 148]
+    for number in numbers:
+        if number % 5 == 0:
+            count += 1
+    return count
+```",stop,132,,"[""2""]",1,2,1.0,2,True,True
+c2425f,N-DIV-MULTI,"План: виконаємо ділення 25040 на 5.
+```python
+def solution():
+    return 25040 / 5
+```",stop,39,,"[""5008""]",1,5008,1.0,5008,True,True
+b0ec53,F-REDUCE,"План: знайдемо найбільший спільний дільник для чисельника і знаменника, а потім поділимо обидва на цей дільник.
+```python
+from fractions import Fraction
+
+
+def solution():
+    fraction = Fraction(15, 180)
+    fraction.numerator //= gcd(fraction.numerator, fraction.denominator)
+    return fraction.numerator
+```",stop,88,NameError: name 'gcd' is not defined,[null],1,,0.0,1,False,False
+b5475c,U-MASS,"План: помножимо кілограми на 1000, щоб отримати грами.
+```python
+def solution():
+    return 48 * 1000
+```",stop,46,,"[""48000""]",1,48000,1.0,48000,True,True
+b3cd1e,N-MUL-MULTI,"План: виконаємо множення 47 на 16.
+```python
+def solution():
+    return 47 * 16
+```",stop,35,,"[""752""]",1,752,1.0,752,True,True
+130654,N-DIVREM,"План: обчислимо частку від ділення 299 на 10.
+```python
+def solution():
+    return 299 // 10
+```",stop,41,,"[""29""]",1,29,1.0,29,True,True
+20a958,N-DIV-MULTI,"План: виконаємо ділення 327 на 3.
+```python
+def solution():
+    return 327 // 3
+```",stop,35,,"[""109""]",1,109,1.0,109,True,True
+cfd8c3,N-ADD-MULTI,"План: додамо числа стовпчиком, враховуючи кожну розрядність.
+```python
+def solution():
+    return 1376
+```",stop,40,,"[""1376""]",1,1376,1.0,1376,True,True
+ddd284,N-SUB-MULTI,"План: виконаємо віднімання чисел стовпчиком.
+```python
+def solution():
+    return 365 - 259
+```",stop,36,,"[""106""]",1,106,1.0,106,True,True
+70f1a6,N-LCM,"План: знайдемо найбільший спільний дільник (НСД) чисел 12 і 20, а потім помножимо їх на 1, щоб отримати найменше спільне кратне.
+```python
+from fractions import Fraction
+
+
+def solution():
+    return Fraction(12 * 20, math.gcd(12, 20))
+```",stop,89,,"[""60""]",1,60,1.0,60,True,True
+91ac2f,U-LEN,"План: помножимо сантиметри на 10, щоб отримати дециметри.
+```python
+def solution():
+    return 400 * 10
+```",stop,42,,"[""4000""]",1,4000,1.0,40,False,False
+5e933f,N-ORDER,"План: спочатку виконуємо множення, а потім віднімання.
+```python
+def solution():
+    return 100 - 14 * 7
+```",stop,41,,"[""2""]",1,2,1.0,2,True,True
+593840,U-MASS,"План: ділимо кілограми на кількість кілограмів у центнері.
+```python
+def solution():
+    return 1600 / 100
+```",stop,44,,"[""16""]",1,16,1.0,16,True,True
+5c10bb,N-POWER,"План: спочатку обчислимо 9 в степені 3, а потім додамо 24.
+```python
+def solution():
+    nine_to_the_third = 9**3
+    return nine_to_the_third + 24
+```",stop,62,,"[""753""]",1,753,1.0,753,True,True
+126337,N-LCM,"План: знайдемо найбільший спільний дільник (НСД) чисел 63 і 27, а потім використаємо формулу: НСК(a, b) = (a * b) / НСД(a, b).
+```python
+from fractions import Fraction
+
+
+def solution():
+    gcd = Fraction(27, 9).limit_denominator()
+    return (63 * 27) // gcd.numerator
+```",stop,103,,"[""567""]",1,567,1.0,189,False,False
+af6f72,D-MUL10,"План: помножимо число на 10.
+```python
+def solution():
+    return 39.6 * 10
+```",stop,35,,"[""396""]",1,396,1.0,396,True,True
+5d501d,MOTION,"План: обчислимо швидкість, поділивши відстань на час.
+```python
+def solution():
+    distance = 944
+    time = 16
+    speed = distance / time
+    return int(speed)
+```",stop,56,,"[""59""]",1,59,1.0,59,True,True
+a34173,N-ADD-MULTI,"План: додамо числа стовпчиком.
+```python
+def solution():
+    return 890
+```",stop,28,,"[""890""]",1,890,1.0,890,True,True
+afcc4d,N-DIVREM,"План: обчислимо неповну частку від ділення 164 на 9.
+```python
+def solution():
+    return 164 // 9
+```",stop,42,,"[""18""]",1,18,1.0,18,True,True
+2f6d14,N-ORDER,"План: спочатку виконуємо множення, а потім додавання, згідно з правилами порядку дій.
+```python
+def solution():
+    return 75 - 10 * 4
+```",stop,47,,"[""35""]",1,35,1.0,35,True,True
+bfc9de,U-LEN,"План: поділимо міліметри на 1000, щоб отримати метри.
+```python
+def solution():
+    millimeters = 13000
+    meters = millimeters / 1000
+    return int(meters)
+```",stop,60,,"[""13""]",1,13,1.0,13,True,True
+9382a4,P-PCT,"План: обчислимо 75% від 244, перетворивши відсоток у десятковий дріб і помноживши на число.
+```python
+def solution():
+    return round_half_up((Decimal(244) * Decimal(""0.75"")), -1)
+```",stop,73,,"[""180""]",1,180,1.0,183,False,False
+c30a51,WORD-2,"План: обчислимо загальну кількість яблук у пакетах, а потім додамо окремі яблука.
+```python
+def solution():
+    total_apples_in_packs = 11 * 24
+    total_apples = total_apples_in_packs + 2
+    return total_apples
+```",stop,76,,"[""266""]",1,266,1.0,266,True,True
+9f8abc,N-POWER,"План: спочатку обчислимо 2³, а потім додамо 26.
+```python
+def solution():
+    return 2**3 + 26
+```",stop,40,,"[""34""]",1,34,1.0,34,True,True
+b60086,D-ADD,"План: додамо два десяткові дроби, використовуючи Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""4.5"") + Decimal(""4.7"")
+```",stop,48,,"[""9.2""]",1,9.2,1.0,9.2,True,True
+22d33a,WORD-1,"План: віднімемо вартість квитка на виставку від вартості квитка у кіно.
+```python
+def solution():
+    return 47 - 44
+```",stop,47,,"[""3""]",1,3,1.0,3,True,True
+cd2d13,G-VOL,"План: обчислимо об'єм прямокутного паралелепіпеда за формулою V = довжина * ширина * висота.
+```python
+def solution():
+    length = 2
+    width = 3
+    height = 2
+    return length * width * height
+```",stop,68,,"[""12""]",1,12,1.0,12,True,True
+885655,AVG,"План: обчислимо суму чисел і поділимо її на кількість чисел.
+```python
+from fractions import Fraction
+
+
+def solution():
+    sum_numbers = 13 + 11 + 3
+    return sum_numbers // 3
+```",stop,58,,"[""9""]",1,9,1.0,9,True,True
+eff490,U-MASS,"План: переведемо тонни в центнери, а потім додамо центнери.
+```python
+def solution():
+    tons = Decimal(""19"")
+    cents = Decimal(""8"")
+    return tons * Decimal(""100"") + cents
+```",stop,61,,"[""1908""]",1,1908,1.0,198,False,False
+e0df08,N-SUB-MULTI,"План: виконаємо віднімання чисел стовпчиком.
+```python
+def solution():
+    return 481 - 439
+```",stop,36,,"[""42""]",1,42,1.0,42,True,True
+84a94d,WORD-1,"План: віднімемо висоту другої вежі від висоти першої вежі.
+```python
+def solution():
+    return 848 - 531
+```",stop,43,,"[""317""]",1,317,1.0,317,True,True
+53b875,N-ORDER,"План: спочатку виконуємо множення, а потім додавання.
+```python
+def solution():
+    return 83 + (17 * 3)
+```",stop,40,,"[""134""]",1,134,1.0,134,True,True
+82206b,U-TIME,"План: поділимо кількість секунд на 60, щоб отримати кількість хвилин.
+```python
+def solution():
+    seconds = 2460
+    minutes = seconds / 60
+    return int(minutes)
+```",stop,55,,"[""41""]",1,41,1.0,41,True,True
+349f5a,N-POWER,"План: спочатку обчислимо квадрат числа 15, а потім додамо 3.
+```python
+def solution():
+    result = 15**2 + 3
+    return result
+```",stop,47,,"[""228""]",1,228,1.0,228,True,True
+95572d,U-TIME,"План: переведемо хвилини в секунди, а потім додамо секунди.
+```python
+def solution():
+    minutes = 14
+    seconds = 23
+    total_seconds = minutes * 60 + seconds
+    return total_seconds
+```",stop,63,,"[""863""]",1,863,1.0,863,True,True
+e858e7,AVG,"План: обчислимо суму об’ємів води у всіх відрах, а потім поділимо на кількість відрах.
+```python
+from fractions import Fraction
+
+
+def solution():
+    total_volume = Decimal(""12"") + Decimal(""16"") + Decimal(""10"") + Decimal(""6"")
+    num_bottles = Decimal(""4"")
+    average_volume = total_volume / num_bottles
+    return int(average_volume)
+```",stop,105,,"[""11""]",1,11,1.0,11,True,True
+7ba481,G-VOL,"План: обчислимо об'єм прямокутного паралелепіпеда за формулою V = a * b * c, де a, b, c - довжина, ширина та висота відповідно.
+```python
+def solution():
+    a = 2
+    b = 11
+    c = 4
+    return a * b * c
+```",stop,83,,"[""88""]",1,88,1.0,88,True,True
+6bc99b,P-PCT,"План: обчислимо 60% від 265, перетворивши відсоток у десятковий дріб і помноживши на число.
+```python
+def solution():
+    return round_half_up((Decimal(265) * Decimal(""0.60"")), -1)
+```",stop,73,,"[""160""]",1,160,1.0,159,False,False
+b0a148,EQ-ADD-SUB,"План: додамо 41 до обох частин рівняння, щоб виділити x.
+```python
+def solution():
+    return 276 + 41
+```",stop,43,,"[""317""]",1,317,1.0,317,True,True
+11cb4e,D-ADD,"План: додамо два десяткові дроби за допомогою Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""9.8"") + Decimal(""6.5"")
+```",stop,46,,"[""16.3""]",1,16.3,1.0,16.3,True,True
+041279,AVG,"План: обчислимо середнє арифметичне температур, використовуючи Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    temperatures = [Decimal(""37""), Decimal(""32""), Decimal(""36"")]
+    return (sum(temperatures) / len(temperatures)).quantize(Decimal(""1""))
+```",stop,75,,"[""35""]",1,35,1.0,35,True,True
+f2aa78,D-MUL10,"План: поділимо число на 100.
+```python
+from decimal import Decimal
+
+def solution():
+    num = Decimal(""878.1"")
+    return num / Decimal(""100"")
+```",stop,51,,"[""8.781""]",1,8.781,1.0,8.781,True,True
+8555bc,EQ-ADD-SUB,"План: віднімемо 113 від обох частин рівняння, щоб знайти значення x.
+```python
+def solution():
+    return 399 - 113
+```",stop,47,,"[""286""]",1,286,1.0,286,True,True
+0668d6,WORD-2,"План: обчислимо кількість стільців біля столів, а потім додамо кількість стільців окремо.
+```python
+def solution():
+    chairs_at_tables = 12 * 23
+    total_chairs = chairs_at_tables + 39
+    return total_chairs
+```",stop,72,,"[""315""]",1,315,1.0,315,True,True
+d6986e,EQ-ADD-SUB,"План: щоб знайти x, віднімемо 379 від 811.
+```python
+def solution():
+    return 811 - 379
+```",stop,44,,"[""432""]",1,432,1.0,432,True,True
+f8e1b2,AVG,"План: обчислимо середнє арифметичне довжин тіні.
+```python
+def solution():
+    lengths = [41, 36, 40]
+    return round_half_up(sum(lengths) / len(lengths), -1)
+```",stop,62,,"[""40""]",1,40,1.0,39,False,False
+42fef7,U-TIME,"План: поділимо кількість хвилин на 60, щоб отримати кількість годин.
+```python
+def solution():
+    return 1680 / 60
+```",stop,43,,"[""28""]",1,28,1.0,28,True,True
+730b89,D-ADD,"План: додамо два десяткові дроби, використовуючи Decimal.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""8.7"") + Decimal(""8.4"")
+```",stop,48,,"[""17.1""]",1,17.1,1.0,17.1,True,True
+2bd8af,N-SUB-MULTI,"План: виконаємо віднімання чисел стовпчиком.
+```python
+def solution():
+    return 106
+```",stop,31,,"[""106""]",1,106,1.0,106,True,True
+fd0e64,N-ORDER,"План: спочатку виконуємо множення, а потім додавання.
+```python
+def solution():
+    return 108 - 11 * 6
+```",stop,40,,"[""42""]",1,42,1.0,42,True,True
+cc31b4,U-LEN,"План: переведемо сантиметри в міліметри, а потім додамо 8 мм.
+```python
+def solution():
+    cm = 6
+    mm = 8
+    total_mm = cm * 10 + mm
+    return total_mm
+```",stop,62,,"[""68""]",1,68,1.0,68,True,True
+7173f0,F-REDUCE,"План: знайдемо найбільший спільний дільник для чисельника і знаменника, а потім поділимо обидва на цей дільник.
+```python
+from fractions import Fraction
+
+
+def solution():
+    fraction = Fraction(28, 154)
+    fraction.numerator //= fraction.denominator % 28
+    fraction.denominator //= fraction.denominator % 154
+    return fraction.denominator
+```",stop,100,AttributeError: property 'numerator' of 'Fraction' object has no setter,[null],1,,0.0,11,False,False
+b17de8,U-TIME,"План: помножимо хвилини на 60, щоб отримати секунди.
+```python
+def solution():
+    minutes = 46
+    seconds = minutes * 60
+    return seconds
+```",stop,51,,"[""2760""]",1,2760,1.0,2760,True,True
+64e572,U-LEN,"План: переведемо кілометри в метри, а потім додамо метри.
+```python
+def solution():
+    km = 7
+    meters = 318
+    total_meters = km * 1000 + meters
+    return total_meters
+```",stop,65,,"[""7318""]",1,7318,1.0,7318,True,True
+c05126,N-DIVTEST,"План: перевіримо кожне число на ділимість на 2. Якщо число ділиться на 2, то відповідь буде 1, інакше — 0.
+```python
+def solution():
+    numbers = [558, 692, 136, 283, 957, 555, 394, 564]
+    count = 0
+    for number in numbers:
+        if number % 2 == 0:
+            count += 1
+    return count
+```",stop,130,,"[""5""]",1,5,1.0,5,True,True
+28bd45,N-DIVREM,"План: обчислимо частку від ділення 129 на 5.
+```python
+def solution():
+    return 129 // 5
+```",stop,39,,"[""25""]",1,25,1.0,25,True,True
+f522c5,EQ-ADD-SUB,"План: перенесемо 194 в ліву частину рівняння, щоб знайти x.
+```python
+def solution():
+    x = 318 - 194
+    return x
+```",stop,50,,"[""124""]",1,124,1.0,124,True,True
+0d2acb,MOTION,"План: обчислимо час руху, використовуючи формулу: час = відстань / швидкість.
+```python
+def solution():
+    distance = 32
+    speed = 4
+    time = distance / speed
+    return int(time)
+```",stop,60,,"[""8""]",1,8,1.0,8,True,True
+02b123,N-ORDER,"План: спочатку виконуємо множення, а потім додавання, згідно з правилами порядку дій.
+```python
+def solution():
+    return 85 - 10 * 8
+```",stop,47,,"[""5""]",1,5,1.0,5,True,True
+751b4c,N-ADD-MULTI,"План: додамо числа стовпчиком, враховуючи кожну розрядність.
+```python
+def solution():
+    return 699 + 665
+```",stop,44,,"[""1364""]",1,1364,1.0,1364,True,True
+86b8b9,U-LEN,"План: помножимо сантиметри на 10, щоб отримати дециметри.
+```python
+def solution():
+    return 240 * 10
+```",stop,42,,"[""2400""]",1,2400,1.0,24,False,False
+5aabbc,D-SUB,"План: віднімемо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""9.87"") - Decimal(""1.4"")
+```",stop,46,,"[""8.47""]",1,8.47,1.0,8.47,True,True
+46a02d,EQ-MUL,"План: розв'яжемо рівняння, помноживши обидві частини на 9.
+```python
+def solution():
+    return 19 * 9
+```",stop,43,,"[""171""]",1,171,1.0,171,True,True
+ac6856,D-MUL10,"План: поділимо число 604,7 на 10.
+```python
+from decimal import Decimal
+
+def solution():
+    num = Decimal(""604.7"")
+    return num / Decimal(""10"")
+```",stop,55,,"[""60.47""]",1,60.47,1.0,60.47,True,True
+1295fb,WORD-2,"План: обчислимо кількість стільців біля столів, а потім додамо кількість стільців біля стіни.
+```python
+def solution():
+    chairs_at_tables = 7 * 16
+    total_chairs = chairs_at_tables + 3
+    return total_chairs
+```",stop,73,,"[""115""]",1,115,1.0,115,True,True
+5a5fea,D-SUB,"План: віднімемо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""5.13"") - Decimal(""4.4"")
+```",stop,46,,"[""0.73""]",1,0.73,1.0,0.73,True,True
+0dbb88,D-SUB,"План: віднімемо два десяткові дроби.
+```python
+from decimal import Decimal
+
+
+def solution():
+    return Decimal(""12.53"") - Decimal(""7.7"")
+```",stop,47,,"[""4.83""]",1,4.83,1.0,4.83,True,True
+89be9c,N-ADD-MULTI,"План: додамо числа стовпчиком, починаючи з одиниць, десятків і сотень.
+```python
+def solution():
+    return 886 + 815
+```",stop,46,,"[""1701""]",1,1701,1.0,1701,True,True
+e96fc5,MOTION,"План: обчислимо відстань, використовуючи формулу відстань = швидкість * час.
+```python
+def solution():
+    speed = 34
+    time = 2
+    distance = speed * time
+    return int(distance)
+```",stop,59,,"[""68""]",1,68,1.0,68,True,True
+aa1bc2,N-DIVREM,"План: обчислимо частку та остачу від ділення 68 на 12.
+```python
+def solution():
+    return 68 % 12
+```",stop,42,,"[""8""]",1,8,1.0,8,True,True
+db0102,N-ORDER,"План: спочатку виконуємо множення, а потім додавання.
+```python
+def solution():
+    return 29 + 15 * 5
+```",stop,39,,"[""104""]",1,104,1.0,104,True,True
+e406b3,G-PERIM,"План: знайдемо довжину сторони квадрата, використовуючи формулу периметра квадрата: P = 4 * a, де a - довжина сторони.
+```python
+def solution():
+    perimeter = 224
+    side = perimeter / 4
+    return int(side)
+```",stop,73,,"[""56""]",1,56,1.0,56,True,True
+3f44d7,EQ-MUL,"План: розв'яжемо рівняння, помноживши обидві частини на 9.
+```python
+def solution():
+    return 5 * 9
+```",stop,42,,"[""45""]",1,45,1.0,45,True,True
+6bad6b,N-ADD-MULTI,"План: додамо числа стовпчиком, враховуючи кожну розрядність.
+```python
+def solution():
+    return 1392
+```",stop,40,,"[""1392""]",1,1392,1.0,1292,False,False
+2986a3,N-MUL-MULTI,"План: виконаємо множення вручну.
+```python
+def solution():
+    return 278 * 87
+```",stop,31,,"[""24186""]",1,24186,1.0,24186,True,True
