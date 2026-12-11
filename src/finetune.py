@@ -394,7 +394,9 @@ def sequence_lengths(records: list[dict], model_id: str) -> pd.Series:
 
     hf_login()
     tok = AutoTokenizer.from_pretrained(model_id)
-    return pd.Series([len(tok.apply_chat_template(r["prompt"] + r["completion"], tokenize=True)) for r in records])
+    # tokenize=False + a separate tokenizer call: with tokenize=True newer transformers return a dict, not a list of ids.
+    texts = [tok.apply_chat_template(r["prompt"] + r["completion"], tokenize=False) for r in records]
+    return pd.Series([len(tok(t, add_special_tokens=False)["input_ids"]) for t in texts])
 
 
 # ---------------------------------------------------------------- LoRA SFT
@@ -450,6 +452,8 @@ def train_lora(base_model_id: str, records_path: Path, output_dir: Path, cfg: Tr
     from transformers import AutoTokenizer
     from trl import SFTConfig, SFTTrainer
 
+    if cfg.max_length < 512:
+        raise ValueError(f"max_length={cfg.max_length} is too small: examples would be truncated.")
     hf_login()
     output_dir = Path(output_dir)
     dataset = load_dataset("json", data_files=str(records_path), split="train")
