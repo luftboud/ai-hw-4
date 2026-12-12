@@ -1,0 +1,4 @@
+model,val,synth
+mamay,0.985,0.945
+mamay-sft-synth,1.0,1.0
+mamay-sft,0.9975,1.0
